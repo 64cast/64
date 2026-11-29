@@ -28,7 +28,6 @@
 
 # Brand-filtered shop pages, listed explicitly (rather than a /:brand
 # wildcard) so there is zero ambiguity about matching "/" (the homepage).
-/bburago /current-stock/ 200
 /tarmac-works /current-stock/ 200
 /bbr-model /current-stock/ 200
 /mini-gt /current-stock/ 200
