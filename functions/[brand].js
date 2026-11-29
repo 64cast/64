@@ -4,7 +4,6 @@ const BRANDS = [
   { slug: "tarmacworks", name: "Tarmac Works", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/tarmacworks.jpg" },
   { slug: "inno64", name: "Inno64", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/inno64.jpg" },
   { slug: "poprace", name: "PopRace", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/poprace.jpg" },
-  { slug: "bburago", name: "Bburago", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/bburago.jpg" },
   { slug: "bbrmodels", name: "BBR Models", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/bbrmodels.jpg" },
   { slug: "cmmodel", name: "CM Model", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/cmmodel.jpg" },
   { slug: "hobbyjapan", name: "Hobby Japan", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/hobbyjapan.jpg" },
@@ -21,8 +20,8 @@ const BRANDS = [
   { slug: "uniquemodel", name: "Unique Model", logo: "/assets/brands/unique-model.png" },
   { slug: "pgm", name: "PGM", logo: "/assets/brands/pgm.png" },
   { slug: "kyosho", name: "Kyosho", logo: "/assets/brands/kyosho.png" },
-  { slug: "bmcreations", name: "BM Creations", logo: "/assets/brands/bm-creations.png" },
-  { slug: "works", name: "Works", logo: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmgAot4hnZxs9Nm-zhdacIPU1PCinVrhIrYTivsypKGA&s" }
+  { slug: "bmcreations", name: "BM Creations", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/bmcreations.png" },
+  { slug: "works", name: "Works", logo: "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/works.png" }
 ];
 
 // Matches /minigt, /MiniGT, /poprace, etc. at the root level (no hyphens).
@@ -52,6 +51,10 @@ export async function onRequest(context) {
   html = upsertMeta(html, "twitter:title", title, "name");
   html = upsertMeta(html, "twitter:description", description, "name");
   html = html.replace(/<title[^>]*>.*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  const canonical = `https://64cast.com/${brand.slug === "sparky" ? "sparkmodel" : brand.slug}`;
+  html = upsertMeta(html, "description", description, "name");
+  html = upsertMeta(html, "og:url", canonical, "property");
+  html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}">`);
 
   return new Response(html, {
     status: 200,
