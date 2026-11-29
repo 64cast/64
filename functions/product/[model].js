@@ -58,6 +58,32 @@ export async function onRequest(context) {
   html = upsertMeta(html, "name", "twitter:title", meta.title);
   html = upsertMeta(html, "name", "twitter:description", meta.description);
   html = upsertMeta(html, "name", "twitter:image", meta.image);
+  html = html.replace(/<title[^>]*>.*?<\/title>/i, `<title>${escapeAttr(meta.title)} — 64CAST</title>`);
+  html = upsertMeta(html, "name", "description", meta.description);
+  html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${escapeAttr(meta.url)}">`);
+  if (product) {
+    const status = String(product.STATUS || "").toLowerCase();
+    const availability = status === "preorder" ? "https://schema.org/PreOrder"
+      : (status === "sold" || Number(product.QTY || 0) <= 0) ? "https://schema.org/OutOfStock"
+      : "https://schema.org/InStock";
+    const ld = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: productName(product) || model,
+      sku: model,
+      image: [meta.image],
+      brand: productBrand(product) ? { "@type": "Brand", name: productBrand(product) } : undefined,
+      url: meta.url,
+      offers: {
+        "@type": "Offer",
+        price: String(Number(product.PRICE || 0)),
+        priceCurrency: "AED",
+        availability,
+        url: meta.url
+      }
+    };
+    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u" + "003c")}</script>\n</head>`);
+  }
   html = html.replace("</head>", `<script>window.__PRODUCT_ROUTE_MODEL__=${JSON.stringify(model)};</script></head>`);
 
   return new Response(html, {
@@ -96,9 +122,11 @@ function buildMeta(p, origin, model) {
   const price = productPrice(p);
   const title = [brand, name].filter(Boolean).join(" — ") || `64CAST — ${model}`;
   const descParts = [];
+  descParts.push([brand, name].filter(Boolean).join(" ") || model);
   if (model) descParts.push(model);
   if (price) descParts.push(price);
-  descParts.push("View product on 64CAST");
+  const st = String(p.STATUS || "").toLowerCase();
+  descParts.push(st === "preorder" ? "Pre-order on WhatsApp at 64CAST, UAE" : st === "sold" ? "Sold out — see more 1:64 diecast at 64CAST, UAE" : "In stock — order on WhatsApp at 64CAST, UAE");
   return {
     title,
     description: descParts.join(" · "),
