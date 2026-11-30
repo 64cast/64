@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title id="pageTitle">Current Stock — 64CAST</title>
+<title id="pageTitle">All Stock — 64CAST</title>
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Current Stock — 64CAST">
+<meta property="og:title" content="All Stock — 64CAST">
 <meta property="og:description" content="In-stock and pre-order 1:64 diecast in the UAE — Mini GT, Tarmac Works, Inno64, POP RACE and more. Order on WhatsApp, no upfront payment.">
 <meta property="og:image" content="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_LOGO_Falcon.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://64cast.com/current-stock/">
 <meta property="og:site_name" content="64CAST">
-<meta name="twitter:title" content="Current Stock — 64CAST">
+<meta name="twitter:title" content="All Stock — 64CAST">
 <meta name="twitter:description" content="In-stock and pre-order 1:64 diecast in the UAE — Mini GT, Tarmac Works, Inno64, POP RACE and more. Order on WhatsApp, no upfront payment.">
 <link rel="icon" href="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_icon_32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_icon_192.png" type="image/png" sizes="192x192">
@@ -95,6 +95,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 /* image protection */
 img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+</style>
+<style>
+#statusTabs{display:flex;gap:8px;padding:18px 24px 0;flex-wrap:wrap;}
+#statusTabs a{font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;padding:9px 16px;border-radius:999px;border:1px solid rgba(0,0,0,.14);color:#0a0a0a;background:#fff;text-decoration:none;}
+#statusTabs a.on{background:#0a0a0a;color:#fff;border-color:#0a0a0a;}
+@media (max-width:860px){#statusTabs{padding:12px 16px 0;}}
 </style>
 </head>
 <body>
@@ -179,7 +185,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
           </div>
         </div>
         <div id="pageHeadingRow" style="display:none;padding:24px 24px 12px;align-items:center;justify-content:space-between;gap:10px;">
-          <div id="pageHeading" style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;flex:1;">Current Stock</div>
+          <div id="pageHeading" style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;flex:1;">All Stock</div>
           <span id="resultCount" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;flex-shrink:0;"></span>
         </div>
         <div id="activeFiltersRow" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 24px 14px;">
@@ -228,8 +234,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Explore</div>
         <a href="/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Home</a>
         <a href="/new-arrivals" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
-        <a href="/current-stock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Current Stocks</a>
-        <a href="/current-stock/?status=preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
+        <a href="/instock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Instock</a>
+        <a href="/preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
         <a href="/events" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
         <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
       </div>
@@ -262,8 +268,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
         <summary class="navlink" style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">Shop By Brand<svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#888;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9l6 6 6-6"></path></svg></summary>
         <div style="display:flex;flex-direction:column;"><a href="/hotwheels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hot Wheels</a><a href="/minigt" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Mini GT</a><a href="/tarmacworks" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tarmac Works</a><a href="/inno64" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Inno64</a><a href="/poprace" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PopRace</a><a href="/bbrmodels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BBR Models</a><a href="/cmmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">CM Model</a><a href="/hobbyjapan" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hobby Japan</a><a href="/ignitionmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Ignition Model</a><a href="/kaidohouse" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kaido House</a><a href="/lego" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Lego</a><a href="/motorhelix" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Motorhelix</a><a href="/arbox" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">ARbox</a><a href="/trendshobby" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Trends Hobby</a><a href="/americandiorama" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">American Diorama</a><a href="/gcd" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">GCD</a><a href="/tiny" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tiny</a><a href="/sparkmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Spark Model</a><a href="/uniquemodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Unique Model</a><a href="/pgm" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PGM</a><a href="/kyosho" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kyosho</a><a href="/bmcreations" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BM Creations</a><a href="/works" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Works</a></div>
       </details>
-      <a href="/current-stock" class="navlink">Current Stock</a>
-      <a href="/current-stock?status=preorder" class="navlink">Pre-Order</a>
+      <a href="/instock" class="navlink">Instock</a>
+      <a href="/preorder" class="navlink">Pre-Order</a>
       <a href="/events" class="navlink">Events</a>
       <a href="/faq" class="navlink">FAQ</a>
     </div>
@@ -321,7 +327,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 const API_URL = 'https://64cast-products-api.trailsec5.workers.dev';
 const IMAGE_BASE_URL = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/';
 const WA_NUMBER = '971552112588';
-const QS_STATUS = new URLSearchParams(window.location.search).get('status');
+const QS_STATUS = (function(){ const s = String(window.__STATUS_ROUTE__ || new URLSearchParams(window.location.search).get('status') || '').toLowerCase().replace(/[\s_-]+/g,''); return s === 'instock' ? 'currentstock' : s; })();
 let activeStatuses = QS_STATUS === 'preorder' ? new Set(['preorder']) : QS_STATUS === 'currentstock' ? new Set(['currentstock']) : new Set(['currentstock','preorder']);
 function renderStatusList(){
   const counts = {currentstock:0, preorder:0, sold:0};
@@ -334,7 +340,7 @@ function renderStatusList(){
   });
   const total = counts.currentstock + counts.preorder + counts.sold;
   const rows = [
-    {key:'currentstock', label:'Current Stock', count:counts.currentstock},
+    {key:'currentstock', label:'Instock', count:counts.currentstock},
     {key:'preorder', label:'Pre-Order', count:counts.preorder}
   ];
   document.getElementById('statusList').innerHTML = rows.map(r => {
@@ -348,10 +354,42 @@ function renderStatusList(){
     updateHeading(); renderStatusList(); renderBrandRail(); renderVehicleBrandRail(); resetPaging();
   }));
 }
+// All · Instock · Pre-Order tabs (each has its own shareable link)
+function statusTabUrl(key){
+  const base = window.__BRAND_SLUG__ ? '/' + window.__BRAND_SLUG__ : '';
+  if (key === 'currentstock') return (base || '') + '/instock';
+  if (key === 'preorder') return (base || '') + '/preorder';
+  return base || '/current-stock/';
+}
+function renderStatusTabs(active){
+  let bar = document.getElementById('statusTabs');
+  if (!bar) {
+    const anchor = document.getElementById('activeFiltersRow');
+    if (!anchor) return;
+    bar = document.createElement('div');
+    bar.id = 'statusTabs';
+    anchor.parentNode.insertBefore(bar, anchor);
+    bar.addEventListener('click', e => {
+      const a = e.target.closest('a[data-tab]');
+      if (!a) return;
+      e.preventDefault();
+      const key = a.dataset.tab;
+      activeStatuses = key === 'all' ? new Set(['currentstock','preorder']) : new Set([key]);
+      try { history.replaceState(history.state, '', statusTabUrl(key)); } catch(err) {}
+      updateHeading(); renderStatusList(); renderBrandRail(); renderVehicleBrandRail(); resetPaging();
+    });
+  }
+  const tabs = [['all','All'],['currentstock','Instock'],['preorder','Pre-Order']];
+  const cur = active || 'all';
+  bar.innerHTML = tabs.map(([k,l]) => `<a href="${statusTabUrl(k)}" data-tab="${k}" class="${k===cur?'on':''}">${l}</a>`).join('');
+}
 function updateHeading(){
-  const labels = { all:'All', currentstock:'Current Stock', preorder:'Pre-Order', sold:'Sold Out' };
-  const label = activeStatuses.size === 1 ? labels[[...activeStatuses][0]] : 'Current Stock';
-  const title = window.__BRAND_ROUTE__ ? `${window.__BRAND_ROUTE__} — 64CAST` : label + ' — 64CAST';
+  const labels = { all:'All', currentstock:'Instock', preorder:'Pre-Order', sold:'Sold Out' };
+  const single = activeStatuses.size === 1 ? [...activeStatuses][0] : '';
+  const label = single ? labels[single] : 'All Stock';
+  const titleLabel = single === 'preorder' ? 'Pre-Orders' : label;
+  const title = window.__BRAND_ROUTE__ ? (single ? `${window.__BRAND_ROUTE__} ${titleLabel} — 64CAST` : `${window.__BRAND_ROUTE__} — 64CAST`) : titleLabel + ' — 64CAST';
+  try { renderStatusTabs(single); } catch(e) {}
   const titleEl = document.getElementById('pageTitle');
   const headingEl = document.getElementById('pageHeading');
   if (titleEl) titleEl.textContent = title;
@@ -400,7 +438,7 @@ function resolveImg2(p){
   return /^https?:|^data:/.test(raw) ? raw : IMAGE_BASE_URL + raw;
 }
 function statusLabel(s){
-  return { currentstock:'Current Stock', readytocollect:'Ready to Collect', instock:'Current Stock', preorder:'Pre-Order', sold:'Sold' }[s] || s;
+  return { currentstock:'Instock', readytocollect:'Ready to Collect', instock:'Instock', preorder:'Pre-Order', sold:'Sold' }[s] || s;
 }
 function statusRank(p){ return (p.STATUS||'').toLowerCase() === 'preorder' ? 0 : 1; }
 function passesStatus(p){
@@ -818,7 +856,7 @@ document.getElementById('joinBtn').addEventListener('click', () => {
 });
 let pendingOrder = null;
 function buildOrderMessage(){
-  const lines = cart.map((i,idx) => `${idx+1}. ${i.brand ? i.brand+' — '+i.name : i.name} (${i.id})\nhttps://64cast.com/current-stock/?q=${encodeURIComponent(i.id)}\nQty ${i.qty} × ${i.price} = AED ${i.priceValue*i.qty}`).join('\n\n');
+  const lines = cart.map((i,idx) => `${idx+1}. ${i.brand ? i.brand+' — '+i.name : i.name} (${i.id})\nhttps://64cast.com/product/${encodeURIComponent(i.id)}\nQty ${i.qty} × ${i.price} = AED ${i.priceValue*i.qty}`).join('\n\n');
   const subtotal = cart.reduce((s,i) => s + i.priceValue * i.qty, 0);
   const orderId = '64C-' + Math.random().toString(36).slice(2,10).toUpperCase();
   const msg = `${lines}\n\nPending Order ID: ${orderId}`;
@@ -960,14 +998,16 @@ renderCart();
   if (window.__BRAND_ROUTE__) return; // brand pages keep their brand-logo header
   var anchor = document.getElementById('activeFiltersRow'); if (!anchor) return;
   var INTRO = {
-    'current stock': '1:64 diecast in hand and on pre-order — Mini GT, Tarmac Works, Inno64, POP RACE, Hot Wheels and more, hand-picked for UAE collectors. Order on WhatsApp, no upfront payment.',
+    'all stock': '1:64 diecast instock and on pre-order — Mini GT, Tarmac Works, Inno64, POP RACE and more, hand-picked for UAE collectors. Order on WhatsApp, no upfront payment.',
+    'instock': '1:64 diecast instock now — Mini GT, Tarmac Works, Inno64, POP RACE and more. Order on WhatsApp, no upfront payment.',
     'pre-order': 'Lock in upcoming releases before they land. Reserve on WhatsApp with no upfront payment — we confirm stock and ETA before you pay.',
     'new arrivals': 'The 50 latest pieces added to 64CAST — fresh in-hand drops and newly opened pre-orders, newest first.',
     'inhand items': 'Pieces already in hand in Dubai, ready to collect or deliver. Order on WhatsApp and pick up this week.'
   };
   var EV = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/events/sandbox-swapmeet-flag-day/SaveClip.App_';
   var PHOTO = {
-    'current stock': EV + '923374464_18054143504820115_8155343316355461799_n.jpg',
+    'all stock': EV + '923374464_18054143504820115_8155343316355461799_n.jpg',
+    'instock': EV + '923374464_18054143504820115_8155343316355461799_n.jpg',
     'pre-order': EV + '922617282_18054143576820115_7141916175741418759_n.jpg',
     'new arrivals': EV + '914395134_18054143783820115_1540251949202830936_n.jpg',
     'inhand items': EV + '914439898_18054143555820115_6310597584353879643_n.jpg'
@@ -978,11 +1018,11 @@ renderCart();
   anchor.parentNode.insertBefore(hero, anchor);
   function sync(){
     var h = document.getElementById('pageHeading'), r = document.getElementById('resultCount');
-    var label = (h && h.textContent.trim()) || 'Current Stock';
+    var label = (h && h.textContent.trim()) || 'All Stock';
     document.getElementById('byTitle').textContent = label;
     document.getElementById('byCount').textContent = (r && r.textContent.trim()) || '';
-    document.getElementById('byIntro').textContent = INTRO[label.toLowerCase()] || INTRO['current stock'];
-    var ph = hero.querySelector('a.ph'); ph.style.backgroundImage = 'url(' + (PHOTO[label.toLowerCase()] || PHOTO['current stock']) + ')';
+    document.getElementById('byIntro').textContent = INTRO[label.toLowerCase()] || INTRO['all stock'];
+    var ph = hero.querySelector('a.ph'); ph.style.backgroundImage = 'url(' + (PHOTO[label.toLowerCase()] || PHOTO['all stock']) + ')';
   }
   sync();
   ['pageHeading','resultCount'].forEach(function(id){ var el = document.getElementById(id); if (el) new MutationObserver(sync).observe(el, { childList:true, characterData:true, subtree:true }); });
