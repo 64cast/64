@@ -355,6 +355,14 @@ function renderStatusList(){
   }));
 }
 // All · Instock · Pre-Order tabs (each has its own shareable link)
+function emptyStateHtml(){
+  const single = activeStatuses.size === 1 ? [...activeStatuses][0] : '';
+  const who = window.__BRAND_ROUTE__ ? window.__BRAND_ROUTE__ + ' ' : '';
+  let msg = 'No pieces match that search/filter.', link = '';
+  if (single === 'preorder') { msg = `No ${who}pre-orders right now.`; link = `<a href="${statusTabUrl('currentstock')}" data-tab="currentstock" style="color:#0a0a0a;text-decoration:underline;">See ${who}Instock →</a>`; }
+  else if (single === 'currentstock') { msg = `No ${who}pieces instock right now.`; link = `<a href="${statusTabUrl('preorder')}" data-tab="preorder" style="color:#0a0a0a;text-decoration:underline;">See ${who}Pre-Orders →</a>`; }
+  return `<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#999;font-size:.85rem;line-height:2;">${msg}${link ? '<br>' + link : ''}</div>`;
+}
 function statusTabUrl(key){
   const base = window.__BRAND_SLUG__ ? '/' + window.__BRAND_SLUG__ : '';
   if (key === 'currentstock') return (base || '') + '/instock';
@@ -610,7 +618,7 @@ function renderGrid(){
         </div>
       </div>
     </div>`;
-  }).join('') : '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#999;font-size:.85rem;">No pieces match that search/filter.</div>';
+  }).join('') : emptyStateHtml();
   grid.querySelectorAll('[data-add]:not([disabled])').forEach(btn => btn.addEventListener('click', () => { addToCart(JSON.parse(btn.dataset.add)); btn.classList.add('pulse'); setTimeout(() => btn.classList.remove('pulse'), 400); }));
   grid.querySelectorAll('.product-card[data-product]').forEach(card => {
     card.addEventListener('click', (e) => {
