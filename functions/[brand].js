@@ -28,31 +28,60 @@ const BRANDS = [
 // Matches /minigt, /MiniGT, /poprace, etc. at the root level (no hyphens).
 // Falls through (context.next()) for anything that isn't a known brand slug,
 // so it never shadows /current-stock, /new-arrivals, /faq, /admin-8822, /product/*.
+export const STATUS_ROUTES = { instock: "instock", currentstock: "instock", preorder: "preorder", preorders: "preorder" };
+
 export async function onRequest(context) {
-  const { request, params, env } = context;
-  const url = new URL(request.url);
+  const { params } = context;
   const slug = decodeURIComponent(params.brand || "").trim().toLowerCase().replace(/[-\s]+/g, "");
+  // Site-wide status pages: /instock and /preorder
+  if (STATUS_ROUTES[slug]) return renderBrandPage(context, null, STATUS_ROUTES[slug]);
   const brand = BRANDS.find((b) => b.slug === slug);
   if (!brand) return context.next();
+  return renderBrandPage(context, brand, null);
+}
 
+export function findBrand(slugRaw) {
+  const slug = decodeURIComponent(slugRaw || "").trim().toLowerCase().replace(/[-\s]+/g, "");
+  return BRANDS.find((b) => b.slug === slug) || null;
+}
+
+// Serves the shop page for a brand (or all brands) and an optional status (instock / preorder).
+export async function renderBrandPage(context, brand, status) {
+  const { request, env } = context;
+  const url = new URL(request.url);
   const pageUrl = new URL("/current-stock/", url.origin);
   const pageRes = await env.ASSETS.fetch(new Request(pageUrl.toString(), request));
   let html = await pageRes.text();
 
-  html = html.replace(
-    "</head>",
-    `<script>window.__BRAND_ROUTE__=${JSON.stringify(brand.name)};window.__BRAND_LOGO__=${JSON.stringify(brand.logo)};</script></head>`
-  );
+  const brandSlug = brand ? (brand.slug === "sparky" ? "sparkmodel" : brand.slug) : "";
+  const inject = [];
+  if (brand) inject.push(`window.__BRAND_ROUTE__=${JSON.stringify(brand.name)};window.__BRAND_LOGO__=${JSON.stringify(brand.logo)};`);
+  inject.push(`window.__BRAND_SLUG__=${JSON.stringify(brandSlug)};`);
+  if (status) inject.push(`window.__STATUS_ROUTE__=${JSON.stringify(status)};`);
+  html = html.replace("</head>", `<script>${inject.join("")}</script></head>`);
 
-  const title = `${brand.name} — 64CAST`;
-  const description = `Shop ${brand.name} 1:64 diecast — current stock and pre-orders, checkout on WhatsApp.`;
+  const who = brand ? brand.name + " " : "";
+  let title, description, path;
+  if (status === "instock") {
+    title = `${who}Instock — 64CAST`;
+    description = `${who}1:64 diecast in stock now at 64CAST, UAE — order on WhatsApp, no upfront payment.`;
+    path = brand ? `/${brandSlug}/instock` : "/instock";
+  } else if (status === "preorder") {
+    title = `${who}Pre-Orders — 64CAST`;
+    description = `Pre-order upcoming ${who}1:64 diecast at 64CAST, UAE — reserve on WhatsApp, no upfront payment.`;
+    path = brand ? `/${brandSlug}/preorder` : "/preorder";
+  } else {
+    title = `${brand.name} — 64CAST`;
+    description = `Shop ${brand.name} 1:64 diecast — instock and pre-orders, checkout on WhatsApp.`;
+    path = `/${brandSlug}`;
+  }
+  const canonical = `https://64cast.com${path}`;
   html = upsertMeta(html, "og:title", title, "property");
   html = upsertMeta(html, "og:description", description, "property");
-  if (brand.logo) html = upsertMeta(html, "og:image", brand.logo, "property");
+  if (brand && brand.logo) html = upsertMeta(html, "og:image", brand.logo, "property");
   html = upsertMeta(html, "twitter:title", title, "name");
   html = upsertMeta(html, "twitter:description", description, "name");
-  html = html.replace(/<title[^>]*>.*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
-  const canonical = `https://64cast.com/${brand.slug === "sparky" ? "sparkmodel" : brand.slug}`;
+  html = html.replace(/<title[^>]*>.*?<\/title>/i, `<title id="pageTitle">${escapeHtml(title)}</title>`);
   html = upsertMeta(html, "description", description, "name");
   html = upsertMeta(html, "og:url", canonical, "property");
   html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}">`);
