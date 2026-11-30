@@ -103,8 +103,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 
     <div id="stickyBar" style="display:flex;align-items:center;gap:10px;padding:14px 40px;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);">
       <button class="chip glossW" onclick="location.href='/new-arrivals/'">New Arrivals</button>
-      <button class="chip glossO" onclick="location.href='https://64cast.com/current-stock/?status=currentstock'">Current Stock</button>
-      <button class="chip glossW" onclick="location.href='https://64cast.com/current-stock/?status=preorder'">Pre-Order</button>
+      <button class="chip glossO" onclick="location.href='/instock'">Instock</button>
+      <button class="chip glossW" onclick="location.href='/preorder'">Pre-Order</button>
       <div style="position:relative;overflow:hidden;flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:999px;padding:0 16px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);max-width:340px;margin-left:auto;">
         <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#555;fill:none;stroke-width:1.6;flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
         <input id="searchInput" placeholder="Search model, brand, collectible..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.78rem;color:#0a0a0a;width:100%;">
@@ -115,7 +115,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
   <section class="hmHero" style="background-image:url(https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/events/sandbox-swapmeet-flag-day/SaveClip.App_914439898_18054143555820115_6310597584353879643_n.jpg);">
     <div class="in">
       <h1>Limited Pieces.<br>Endless Passion.</h1>
-      <a href="/new-arrivals">Shop New Arrivals</a><a class="o" href="/current-stock/?status=preorder">Pre-Orders</a>
+      <a href="/new-arrivals">Shop New Arrivals</a><a class="o" href="/preorder">Pre-Orders</a>
     </div>
   </section>
 
@@ -201,8 +201,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
   </div>
 
   <div id="stock" style="padding:28px 5vw 10px;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;">
-    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">Current Stock</div>
-    <a href="https://64cast.com/current-stock/" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
+    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">Instock</div>
+    <a href="/instock" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
   </div>
   <div id="stockGrid" style="display:flex;gap:20px;overflow-x:auto;padding:8px 5vw 20px;position:relative;z-index:1;">
     <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
@@ -210,7 +210,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 
   <div id="preorder" style="padding:28px 5vw 10px;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;">
     <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">PreOrder</div>
-    <a href="https://64cast.com/current-stock/?status=preorder" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
+    <a href="/preorder" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
   </div>
   <div id="preorderGrid" style="display:flex;gap:20px;overflow-x:auto;padding:8px 5vw 44px;position:relative;z-index:1;">
     <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
@@ -244,8 +244,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Explore</div>
         <a href="/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Home</a>
         <a href="/new-arrivals" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
-        <a href="https://64cast.com/current-stock/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Current Stocks</a>
-        <a href="https://64cast.com/current-stock/?status=preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
+        <a href="/instock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Instock</a>
+        <a href="/preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
         <a href="/events" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
         <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
       </div>
@@ -277,8 +277,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
         <summary class="navlink" style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">Shop By Brand<svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#888;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9l6 6 6-6"></path></svg></summary>
         <div style="display:flex;flex-direction:column;"><a href="https://64cast.com/hotwheels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hot Wheels</a><a href="https://64cast.com/minigt" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Mini GT</a><a href="https://64cast.com/tarmacworks" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tarmac Works</a><a href="https://64cast.com/inno64" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Inno64</a><a href="https://64cast.com/poprace" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PopRace</a><a href="https://64cast.com/bbrmodels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BBR Models</a><a href="https://64cast.com/cmmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">CM Model</a><a href="https://64cast.com/hobbyjapan" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hobby Japan</a><a href="https://64cast.com/ignitionmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Ignition Model</a><a href="https://64cast.com/kaidohouse" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kaido House</a><a href="https://64cast.com/lego" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Lego</a><a href="https://64cast.com/motorhelix" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Motorhelix</a><a href="https://64cast.com/arbox" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">ARbox</a><a href="https://64cast.com/trendshobby" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Trends Hobby</a><a href="https://64cast.com/americandiorama" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">American Diorama</a><a href="https://64cast.com/gcd" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">GCD</a><a href="https://64cast.com/tiny" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tiny</a><a href="https://64cast.com/sparkmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Spark Model</a><a href="https://64cast.com/uniquemodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Unique Model</a><a href="https://64cast.com/pgm" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PGM</a><a href="https://64cast.com/kyosho" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kyosho</a><a href="https://64cast.com/bmcreations" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BM Creations</a><a href="https://64cast.com/works" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Works</a></div>
       </details>
-      <a href="https://64cast.com/current-stock/" class="navlink">Current Stock</a>
-      <a href="https://64cast.com/current-stock/?status=preorder" class="navlink">Pre-Order</a>
+      <a href="/instock" class="navlink">Instock</a>
+      <a href="/preorder" class="navlink">Pre-Order</a>
       <a href="/events" class="navlink">Events</a>
       <a href="/faq" class="navlink">FAQ</a>
     </div>
