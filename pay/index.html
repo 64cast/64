@@ -157,7 +157,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #6
     </section>
     <section class="view card" id="v-hist">
       <h2>History</h2>
-      <p class="note">Tap one to load it again. Saved on this device only.</p>
+      <p class="note">Tap one to load it again. Saved on this device only and cleared automatically after 14 days.</p>
       <div class="hist" id="hist"></div>
       <button class="btn" id="clear" type="button">Clear history</button>
     </section>
@@ -232,11 +232,13 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #6
   function setMode(m){ mode=m; $('local').setAttribute('aria-pressed',m==='local'); $('intl').setAttribute('aria-pressed',m==='intl'); render(); }
   function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1600); }
   function copy(text){ try{ navigator.clipboard.writeText(text).then(()=>toast('Copied'),()=>toast('Copy not allowed here')); }catch(e){ toast('Copy not allowed here'); } }
-  function save(x){ const h=store.get('zc_hist',[]); h.unshift({net:val(),gross:x.gross,mode,expr}); store.set('zc_hist',h.slice(0,30)); renderHist(); }
+  const KEEP=14*864e5;
+  function hist(){ const now=Date.now(); const all=store.get('zc_hist',[]); const h=all.map(x=>x.t?x:{...x,t:now}).filter(x=>now-x.t<KEEP); if(h.length!==all.length||all.some(x=>!x.t)) store.set('zc_hist',h); return h; }
+  function save(x){ const h=hist(); h.unshift({net:val(),gross:x.gross,mode,expr,t:Date.now()}); store.set('zc_hist',h.slice(0,30)); renderHist(); }
 
   function renderHist(){
-    const h=store.get('zc_hist',[]);
-    $('hist').innerHTML = h.length ? h.map((x,i)=>`<button type="button" data-i="${i}"><span>${x.expr?x.expr.split('+').join(' + '):fmt(x.net)}${x.mode==='intl'?' · intl':''}</span><b>AED ${fmt(x.gross)}</b></button>`).join('') : '<div class="empty">Nothing saved yet.</div>';
+    const h=hist();
+    $('hist').innerHTML = h.length ? h.map((x,i)=>`<button type="button" data-i="${i}"><span>${x.expr?x.expr.split('+').join(' + '):fmt(x.net)}${x.mode==='intl'?' · intl':''} · ${new Date(x.t).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><b>AED ${fmt(x.gross)}</b></button>`).join('') : '<div class="empty">Nothing saved yet.</div>';
   }
 
   function show(v){
@@ -265,7 +267,7 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #6
     save(x); toast('AED '+fmt(x.gross)+' copied, opening Ziina');
     if(/iPhone|iPad|iPod/.test(navigator.userAgent)){ e.preventDefault(); setTimeout(()=>{ location.href='itms-apps://apps.apple.com/app/id1507246381'; },350); }
   });
-  $('hist').onclick=e=>{const b=e.target.closest('[data-i]'); if(!b) return; const x=store.get('zc_hist',[])[+b.dataset.i]; if(!x) return; expr = x.expr || String(x.net); show('calc'); setMode(x.mode||'local');};
+  $('hist').onclick=e=>{const b=e.target.closest('[data-i]'); if(!b) return; const x=hist()[+b.dataset.i]; if(!x) return; expr = x.expr || String(x.net); show('calc'); setMode(x.mode||'local');};
   $('clear').onclick=()=>{ store.set('zc_hist',[]); renderHist(); };
 
   const last=store.get('zc2_last',null);
