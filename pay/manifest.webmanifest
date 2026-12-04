@@ -1,0 +1,15 @@
+{
+  "name": "64CAST Pay",
+  "short_name": "64CAST Pay",
+  "description": "Ziina payment calculator for 64CAST",
+  "start_url": "/pay/",
+  "scope": "/pay/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#170b3b",
+  "theme_color": "#170b3b",
+  "icons": [
+    { "src": "/pay/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/pay/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

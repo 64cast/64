@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>64CAST Pay</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="64CAST Pay">
+<meta name="theme-color" content="#f4f1ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0820" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/pay/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/pay/icon-180.png">
+<link rel="icon" href="/pay/icon-192.png">
+
+<style>
+/*
+VOICE: a pocket till for a collector shop — fast, exact, thumb-first
+IDEA: a black calculator with an LCD display that reads out the Ziina link amount
+PICTURE: the display itself — receive line, huge mint link amount, fee breakdown
+COLOUR and TYPE: Ziina style: violet #6b3bf5, deep navy #170b3b, lavender #f4f1ff; Space Grotesk digits, Inter labels
+LAYOUT: top bar, display, Tap to Pay, presets, 4x4 keypad; side panels on wide screens, tabs on phones
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f1ff,#0d0820);--panel:light-dark(#ffffff,#1a1238);--key:light-dark(#ffffff,#221846);--key2:light-dark(#e6defd,#2f2360);
+  --ink:light-dark(#170b3b,#f3f0ff);--mute:light-dark(#6a6490,#a69ccc);--line:light-dark(#e0d8fb,#2c2257);
+  --lcd:light-dark(#170b3b,#1a1238);--lcdink:#ffffff;--vio:#6b3bf5;--vioink:#ffffff;--glow:#c9b8ff;--eq:#6b3bf5;--eqink:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{overscroll-behavior:none}
+body{margin:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+.app{max-width:1040px;margin:0 auto;padding:max(14px,calc(env(safe-area-inset-top) + 6px)) max(4vw,12px,env(safe-area-inset-right)) max(28px,calc(env(safe-area-inset-bottom) + 12px)) max(4vw,12px,env(safe-area-inset-left));display:grid;gap:18px}
+@media(min-width:900px){.app{grid-template-columns:440px minmax(0,1fr);align-items:start;padding-top:28px}.tabs{display:none!important}.view{display:block!important}.side{display:grid;gap:18px}}
+.calc{max-width:460px;width:100%;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{font:700 20px/1 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;letter-spacing:-.01em}
+.brand span{display:block;font:500 12px/1.4 -apple-system,system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+.mode{display:flex;background:var(--key2);border-radius:999px;padding:3px}
+.mode button{border:0;background:transparent;border-radius:999px;min-height:38px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mode button[aria-pressed=true]{background:var(--vio);color:var(--vioink)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;min-height:40px;border:1px solid var(--line);background:transparent;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);border-color:var(--vio);color:var(--vio)}
+.view{display:none}.view.on{display:block}
+.lcd{background:var(--lcd);color:var(--lcdink);border-radius:24px;padding:18px 20px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);background-image:radial-gradient(120% 90% at 100% 0,rgba(107,59,245,.45),transparent 60%)}
+.expr{font:500 17px/1.3 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;color:#b3a8d9;text-align:right;min-height:22px;overflow-wrap:anywhere}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:#b3a8d9}
+.lbl b{font:600 16px ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;color:var(--lcdink);white-space:nowrap}
+.big{font:700 clamp(44px,15vw,70px)/1 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;color:var(--glow);text-align:right;white-space:nowrap;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:4px 0 12px;transition:transform .12s}
+.big small{font-size:.32em;font-weight:600;color:#b3a8d9;margin-right:.35em;letter-spacing:0}
+.big.pop{transform:scale(1.025)}
+.bd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.bd div{font-size:12px;color:var(--mute)}
+.bd b{display:block;font:600 16px/1.2 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;color:var(--ink);white-space:nowrap}
+.act{display:flex;gap:8px;margin-top:12px}
+.ttp{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;background:var(--vio);color:var(--vioink);text-decoration:none;box-shadow:0 8px 20px -8px rgba(107,59,245,.6);font-weight:700;font-size:17px}
+.ttp svg{width:22px;height:22px}
+.ic{width:56px;min-height:56px;border-radius:16px;border:1px solid var(--line);background:var(--panel);cursor:pointer;display:grid;place-items:center}
+.ic svg{width:22px;height:22px}
+.pre{display:flex;gap:6px;overflow-x:auto;margin:12px 0 10px;padding-bottom:2px;scrollbar-width:none}
+.pre::-webkit-scrollbar{display:none}
+.pre button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:600 14px ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pad button{min-height:62px;border:0;border-radius:18px;background:var(--key);font:600 26px/1 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;box-shadow:0 1px 0 var(--line);transition:transform .06s}
+.pad button:active{transform:scale(.95)}
+.pad .op{background:var(--key2)}
+.pad .eq{background:var(--eq);color:var(--eqink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px}
+h2{font:700 20px/1.2 ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;margin:0 0 4px}
+.note{color:var(--mute);font-size:14px;margin:0 0 12px}
+textarea{-webkit-user-select:text;user-select:text;width:100%;font:500 16px/1.5 -apple-system,system-ui,sans-serif;min-height:92px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);resize:vertical}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:13px;font-weight:500;color:var(--mute)}
+th:first-child,td:first-child{text-align:left}
+td.g{font:700 17px ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif}
+tfoot td{font-weight:600;border-bottom:0}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px;cursor:pointer;margin-top:10px}
+.hist{display:grid;gap:6px}
+.hist button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:50px;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:6px 14px;cursor:pointer;text-align:left}
+.hist span{color:var(--mute);font-size:13px}
+.hist b{font:700 17px ui-rounded,'SF Pro Rounded',-apple-system,system-ui,sans-serif;white-space:nowrap}
+.empty{color:var(--mute);font-size:14px;padding:10px 0}
+.foot{color:var(--mute);font-size:12.5px;margin:14px 2px 0}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #6b3bf5;outline-offset:2px}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+.hint{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:5;display:grid;grid-template-columns:1fr 36px;gap:2px 8px;background:#170b3b;color:#fff;border-radius:18px;padding:14px 14px 14px 16px;box-shadow:0 12px 30px -10px rgba(23,11,59,.6);font-size:14px}
+.hint b{grid-column:1}.hint span{grid-column:1;color:#d9d1ff}.hint svg{vertical-align:-3px}
+.hint button{grid-column:2;grid-row:1/3;align-self:start;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.hint[hidden]{display:none}
+@media(max-width:380px){.pad button{min-height:56px;font-size:23px}.bd b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.big,.pad button,.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="hint" id="hint" hidden>
+  <b>Install 64CAST Pay</b><span>Tap <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg> Share, then <b>Add to Home Screen</b>. It then opens full screen and works offline.</span>
+  <button type="button" id="hintx" aria-label="Dismiss">✕</button>
+</div>
+<main class="app">
+  <section class="calc">
+    <div class="top">
+      <div class="brand">64CAST<span>Ziina pay calculator</span></div>
+      <div class="mode" role="group" aria-label="Card type">
+        <button type="button" id="local" aria-pressed="true">Local 2.9%</button>
+        <button type="button" id="intl" aria-pressed="false">Intl 4.4%</button>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-v="calc" aria-selected="true">Calculator</button>
+      <button type="button" role="tab" data-v="list" aria-selected="false">Price list</button>
+      <button type="button" role="tab" data-v="hist" aria-selected="false">History</button>
+    </div>
+
+    <div class="view on" id="v-calc">
+      <div class="lcd" aria-live="polite">
+        <div class="expr" id="expr">100</div>
+        <div class="lbl">You receive<b id="recv">AED 100.00</b></div>
+        <div class="lbl" style="margin-top:12px">Charge customer</div>
+        <div class="big" id="gross" style="margin-bottom:2px"><small>AED</small>104.02</div>
+      </div>
+      <div class="act">
+        <a class="ttp" id="ttp" href="https://apps.apple.com/app/id1507246381">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 7a7 7 0 0 1 0 10M12 4.5a11 11 0 0 1 0 15M5 9.5a3.5 3.5 0 0 1 0 5"/></svg>
+          Tap to Pay in Ziina</a>
+        <button class="ic" id="copy" type="button" aria-label="Copy amount">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
+        </button>
+      </div>
+      <div class="pre" id="presets" aria-label="Common prices"></div>
+      <div class="pad" id="pad">
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="b" class="op" aria-label="Backspace">⌫</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="+" class="op" aria-label="Add item">+</button>
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="c" class="op" aria-label="Clear">C</button>
+        <button type="button" data-k="0" style="grid-column:span 2">0</button><button type="button" data-k=".">.</button><button type="button" data-k="=" class="eq" aria-label="Total">=</button>
+      </div>
+      <div class="bd" aria-label="Fee breakdown">
+        <div>Total fee<b id="fee">4.02</b></div>
+        <div id="pl">2.9%<b id="pct">3.02</b></div>
+        <div>Fixed<b>1.00</b></div>
+        <div>VAT incl.<b id="vat">0.19</b></div>
+      </div>
+      <p class="foot">Ziina card fees: 2.9% + AED 1 (VAT included), plus 1.5% for international cards. Link amounts round up so you get the full price. Tap to Pay copies the amount and opens Ziina through the App Store. Tap Open, then New order, paste the amount and tap the contactless icon.</p>
+    </div>
+  </section>
+
+  <div class="side">
+    <section class="view card" id="v-list">
+      <h2>Price list</h2>
+      <p class="note">Paste several prices to get every link amount at once.</p>
+      <textarea id="batch" aria-label="Prices">75 150 235 300</textarea>
+      <div id="bt"></div>
+    </section>
+    <section class="view card" id="v-hist">
+      <h2>History</h2>
+      <p class="note">Tap one to load it again. Saved on this device only.</p>
+      <div class="hist" id="hist"></div>
+      <button class="btn" id="clear" type="button">Clear history</button>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const RATES = {local:0.029, intl:0.044}, FIXED = 1;
+  let mode = 'local', expr = '100';
+  const store = {
+    get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+    set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  const fmt = n => n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function calc(net, r){
+    if(!(net>0)) return null;
+    let c = Math.ceil(((net+FIXED)/(1-r))*100 - 1e-7);
+    const ok = x => { const g=x/100; return g-(g*r+FIXED) >= net-1e-9; };
+    while(!ok(c)) c++;
+    while(c>1 && ok(c-1)) c--;
+    const g=c/100, fee=g*r+FIXED;
+    return {gross:g, fee, pct:g*r, vat:fee*0.05/1.05, net:g-fee};
+  }
+  const val = () => { const s=expr.split('+').map(parseFloat).filter(n=>n>0); return s.length ? Math.round(s.reduce((a,b)=>a+b,0)*100)/100 : NaN; };
+
+  function press(k){
+    let s=expr; const last=s.split('+').pop();
+    if(/^\d+$/.test(k)){
+      if(last.includes('.') && last.split('.')[1].length + k.length > 2) return;
+      if(last==='0') s=s.slice(0,-1);
+      if(last==='' && k==='00') return;
+      s+=k;
+    }
+    else if(k==='.'){ if(last.includes('.')) return; s += last==='' ? '0.' : '.'; }
+    else if(k==='+'){ if(!s || /[+.]$/.test(s)) return; s+='+'; }
+    else if(k==='b'){ s=s.slice(0,-1); }
+    else if(k==='c'){ s=''; }
+    else if(k==='='){ const v=val(); s = v>0 ? String(v) : ''; }
+    expr=s; render();
+  }
+
+  function render(){
+    const net=val(), r=RATES[mode], x=calc(net,r);
+    $('expr').textContent = expr ? expr.split('+').join(' + ') : '0';
+    $('recv').textContent = 'AED ' + fmt(net>0?net:0);
+    $('gross').innerHTML = '<small>AED</small>' + fmt(x?x.gross:0);
+    $('fee').textContent = fmt(x?x.fee:0);
+    $('pct').textContent = fmt(x?x.pct:0);
+    $('vat').textContent = fmt(x?x.vat:0);
+    $('pl').firstChild.textContent = (r*100).toFixed(1)+'%';
+    const g=$('gross'); g.classList.add('pop'); setTimeout(()=>g.classList.remove('pop'),120);
+    renderBatch();
+    store.set('zc2_last',{expr,mode});
+  }
+
+  function renderBatch(){
+    const r=RATES[mode];
+    const nums=$('batch').value.split(/[\s,;]+/).map(s=>parseFloat(s.replace(/[^\d.]/g,''))).filter(n=>n>0);
+    if(!nums.length){ $('bt').innerHTML='<div class="empty">No prices yet.</div>'; return; }
+    let tg=0, tn=0;
+    const rows=nums.map(n=>{const x=calc(n,r); tg+=x.gross; tn+=n; return `<tr><td>${fmt(n)}</td><td class="g">${fmt(x.gross)}</td><td>${fmt(x.fee)}</td></tr>`;}).join('');
+    $('bt').innerHTML=`<table><thead><tr><th>Receive</th><th>Charge</th><th>Fee</th></tr></thead><tbody>${rows}</tbody>
+      <tfoot><tr><td>${fmt(tn)}</td><td>${fmt(tg)}</td><td>${fmt(tg-tn)}</td></tr></tfoot></table>
+      <button class="btn" type="button" id="copyall">Copy list</button>`;
+    $('copyall').onclick=()=>copy(nums.map(n=>`${fmt(n)} → AED ${fmt(calc(n,r).gross)}`).join('\n'));
+  }
+
+  function setMode(m){ mode=m; $('local').setAttribute('aria-pressed',m==='local'); $('intl').setAttribute('aria-pressed',m==='intl'); render(); }
+  function toast(t){ const el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('on'),1600); }
+  function copy(text){ try{ navigator.clipboard.writeText(text).then(()=>toast('Copied'),()=>toast('Copy not allowed here')); }catch(e){ toast('Copy not allowed here'); } }
+  function save(x){ const h=store.get('zc_hist',[]); h.unshift({net:val(),gross:x.gross,mode,expr}); store.set('zc_hist',h.slice(0,30)); renderHist(); }
+
+  function renderHist(){
+    const h=store.get('zc_hist',[]);
+    $('hist').innerHTML = h.length ? h.map((x,i)=>`<button type="button" data-i="${i}"><span>${x.expr?x.expr.split('+').join(' + '):fmt(x.net)}${x.mode==='intl'?' · intl':''}</span><b>AED ${fmt(x.gross)}</b></button>`).join('') : '<div class="empty">Nothing saved yet.</div>';
+  }
+
+  function show(v){
+    document.querySelectorAll('.tabs [data-v]').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+    document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='v-'+v));
+  }
+
+  const presets=[35,50,65,75,100,120,150,200,235,275,300,375,400];
+  $('presets').innerHTML=presets.map(p=>`<button type="button" data-p="${p}">${p}</button>`).join('');
+  $('presets').onclick=e=>{const b=e.target.closest('[data-p]'); if(!b) return; expr = expr.endsWith('+') ? expr+b.dataset.p : b.dataset.p; render();};
+  $('pad').onclick=e=>{const b=e.target.closest('[data-k]'); if(b) press(b.dataset.k);};
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='TEXTAREA') return;
+    const m={Backspace:'b',Escape:'c',Delete:'c',Enter:'=','=':'='}; const k=m[e.key]||(/^[\d.+]$/.test(e.key)?e.key:null);
+    if(k){ e.preventDefault(); press(k); }
+  });
+  document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('[data-v]'); if(b) show(b.dataset.v);};
+  $('local').onclick=()=>setMode('local');
+  $('intl').onclick=()=>setMode('intl');
+  $('batch').addEventListener('input',renderBatch);
+  $('copy').onclick=()=>{const x=calc(val(),RATES[mode]); if(x){ copy(x.gross.toFixed(2)); save(x); }};
+  $('ttp').addEventListener('click',e=>{
+    const x=calc(val(),RATES[mode]);
+    if(!x){ e.preventDefault(); toast('Enter a price first'); return; }
+    try{ navigator.clipboard.writeText(x.gross.toFixed(2)).catch(()=>{}); }catch(err){}
+    save(x); toast('AED '+fmt(x.gross)+' copied, opening Ziina');
+    if(/iPhone|iPad|iPod/.test(navigator.userAgent)){ e.preventDefault(); setTimeout(()=>{ location.href='itms-apps://apps.apple.com/app/id1507246381'; },350); }
+  });
+  $('hist').onclick=e=>{const b=e.target.closest('[data-i]'); if(!b) return; const x=store.get('zc_hist',[])[+b.dataset.i]; if(!x) return; expr = x.expr || String(x.net); show('calc'); setMode(x.mode||'local');};
+  $('clear').onclick=()=>{ store.set('zc_hist',[]); renderHist(); };
+
+  const last=store.get('zc2_last',null);
+  if(last){ expr=last.expr ?? '100'; mode=last.mode||'local'; }
+  setMode(mode);
+  renderHist();
+
+  const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  if(ios && !standalone && !store.get('zc_hint_off',false)) $('hint').hidden=false;
+  $('hintx').onclick=()=>{ $('hint').hidden=true; store.set('zc_hint_off',true); };
+
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('/pay/sw.js',{scope:'/pay/'}).catch(()=>{}); }
+}
+</script>
+</body>
+</html>
