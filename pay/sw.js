@@ -1,5 +1,5 @@
 // 64CAST Pay — offline support. Bump VERSION whenever the app files change.
-const VERSION = '64cast-pay-v1';
+const VERSION = '64cast-pay-v2';
 const FILES = ['/pay/', '/pay/manifest.webmanifest', '/pay/icon-180.png', '/pay/icon-192.png', '/pay/icon-512.png'];
 
 self.addEventListener('install', (e) => {
