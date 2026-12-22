@@ -86,7 +86,7 @@ export async function onRequest(context) {
 
 function detailHtml(p, model, brand) {
   const st = statusKey(p);
-  const status = st === "sold" ? "Sold" : st === "preorder" ? `Pre-Order · ${p.ETA || "TBD"}` : String(p.STATUS || "").toLowerCase() === "readytocollect" ? "Ready to Collect" : "Instock · < 15 Days";
+  const status = st === "sold" ? "Sold" : st === "preorder" ? `Pre-Order · ${p.ETA || "TBD"}` : String(p.STATUS || "").toLowerCase() === "readytocollect" ? "Ready to Collect" : "Ready Stock";
   return `<div data-ssr="1"><div style="aspect-ratio:1/1;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:20px;"><img src="${esc(productImage(p))}" alt="${esc(productName(p))}" style="width:100%;height:100%;object-fit:cover;"></div>` +
     `<div style="font-size:.62rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">${brand ? `<a href="/${brand.slug === "sparky" ? "sparkmodel" : brand.slug}" style="color:#6b6b6b;">${esc(productBrand(p))}</a>` : esc(productBrand(p))}</div>` +
     `<h1 style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin:0 0 10px;">${esc(productName(p))}</h1>` +
