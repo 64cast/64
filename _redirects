@@ -22,8 +22,9 @@
 # These rules only cover their own brand sub-routes (e.g. /pre-order/mini-gt) —
 # no cross-section redirects between the three.
 /current-stocks /current-stock/ 301
-/pre-orders /pre-order/ 301
-/pre-order/* /pre-order/ 200
+/pre-orders /preorder 301
+/pre-order /preorder 301
+/pre-order/* /preorder 301
 /new-arrivals/* /new-arrivals/ 200
 
 # Brand-filtered shop pages, listed explicitly (rather than a /:brand
