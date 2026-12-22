@@ -15,6 +15,7 @@
 <meta name="twitter:title" content="64CAST — Limited Pieces. Endless Passion.">
 <meta name="twitter:description" content="Discover rare 1:64 diecast and checkout instantly on WhatsApp — join the UAE's growing collector community.">
 <link rel="canonical" href="https://64cast.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"64CAST","url":"https://64cast.com/","logo":"https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64CAST_LOGO_B.png","description":"1:64 diecast collectibles in the UAE. Order on WhatsApp, no upfront payment.","sameAs":["https://www.instagram.com/64cast_","https://www.facebook.com/groups/64castfb"],"contactPoint":{"@type":"ContactPoint","contactType":"sales","telephone":"+971552112588","areaServed":"AE"}}</script>
 <meta property="og:site_name" content="64CAST">
 <link rel="icon" href="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_icon_32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_icon_192.png" type="image/png" sizes="192x192">
@@ -51,7 +52,7 @@ button{font-family:var(--font);cursor:pointer}
   #stickyBar>div:has(#searchInput){display:none!important;}
   #navSearchWrap{display:flex!important;}
   #brandRow{padding:8px 16px 32px!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:10px!important;}
-  #brandRow button{width:100%!important;height:auto!important;aspect-ratio:1/1!important;}
+  #brandRow a{width:100%!important;height:auto!important;aspect-ratio:1/1!important;}
   #stockGrid,#preorderGrid{padding-left:16px!important;padding-right:16px!important;grid-template-columns:repeat(2,1fr)!important;gap:12px!important;}
   #faq{padding:32px 20px!important;grid-template-columns:1fr 1fr!important;gap:24px!important;}
   #brands,#stock,#preorder{padding-left:16px!important;padding-right:16px!important;}
@@ -82,7 +83,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 
 <div style="min-height:100vh;background:#fff;position:relative;">
 
-  <div id="stickyHeader" style="position:sticky;top:0;z-index:100;">
+  <header id="stickyHeader" style="position:sticky;top:0;z-index:100;">
     <div style="text-align:center;padding:8px 16px;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);">
       <a href="https://whatsapp.com/channel/0029VbCuMIU1dAw4M800JY0Y" target="_blank" rel="noopener" style="color:inherit;">Join our <span style="text-decoration:underline;text-underline-offset:3px;font-weight:500;">WhatsApp Community</span> for the latest drops</a>
     </div>
@@ -107,93 +108,94 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       <button class="chip glossW" onclick="location.href='/preorder'">Pre-Order</button>
       <div style="position:relative;overflow:hidden;flex:1;display:flex;align-items:center;gap:8px;height:44px;border-radius:999px;padding:0 16px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);max-width:340px;margin-left:auto;">
         <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#555;fill:none;stroke-width:1.6;flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-        <input id="searchInput" placeholder="Search model, brand, collectible..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.78rem;color:#0a0a0a;width:100%;">
+        <input id="searchInput" aria-label="Search products" placeholder="Search model, brand, collectible..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.78rem;color:#0a0a0a;width:100%;">
       </div>
     </div>
-  </div>
+  </header>
 
+  <main>
   <section class="hmHero" style="background-image:url(https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/events/sandbox-swapmeet-flag-day/SaveClip.App_914439898_18054143555820115_6310597584353879643_n.jpg);">
     <div class="in">
       <h1>Limited Pieces.<br>Endless Passion.</h1>
-      <a href="/new-arrivals">Shop New Arrivals</a><a class="o" href="/preorder">Pre-Orders</a>
+      <a href="/new-arrivals/">Shop New Arrivals</a><a class="o" href="/preorder">Pre-Orders</a>
     </div>
   </section>
 
   <div id="brands" style="padding:8px 5vw 10px;position:relative;z-index:1;">
-    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">Shop By Brand</div>
+    <h2 style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;margin:0;">Shop By Brand</h2>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:15px;padding:8px 5vw 44px;position:relative;z-index:1;" id="brandRow">
-    <button class="glossW" data-filter-brand="Hot Wheels" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    <a class="glossW" href="/hotwheels" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="data:image/webp;base64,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" alt="Hot Wheels" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Mini GT" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/minigt" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/minigt.jpg" alt="Mini GT" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Tarmac Works" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/tarmacworks" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/tarmacworks.jpg" alt="Tarmac Works" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Inno64" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/inno64" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/inno64.jpg" alt="Inno64" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="PopRace" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/poprace" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/poprace.jpg" alt="PopRace" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Kaido House" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/kaidohouse" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/kaidohouse.jpg" alt="Kaido House" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.4);">
-    </button>
-    <button class="glossW" data-filter-brand="CM Model" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/cmmodel" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/cmmodel.jpg" alt="CM Model" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Motorhelix" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/motorhelix" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/motorhelix.jpg" alt="Motorhelix" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.4);">
-    </button>
-    <button class="glossW" data-filter-brand="BBR Models" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/bbrmodels" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/bbrmodels.jpg" alt="BBR Models" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="ARbox" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/arbox" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/arbox.png" alt="ARbox" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.3);">
-    </button>
-    <button class="glossW" data-filter-brand="PGM" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/pgm" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/pgm.png" alt="PGM" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.1);">
-    </button>
-    <button class="glossW" data-filter-brand="American Diorama" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/americandiorama" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/american-diorama.png" alt="American Diorama" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.9);">
-    </button>
-    <button class="glossW" data-filter-brand="Trends Hobby" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/trendshobby" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/trends-hobby.png" alt="Trends Hobby" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.35);">
-    </button>
-    <button class="glossW" data-filter-brand="GCD" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/gcd" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/gcd.png" alt="GCD" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;transform:scale(1.6);">
-    </button>
-    <button class="glossW" data-filter-brand="Hobby Japan" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/hobbyjapan" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/hobbyjapan.jpg" alt="Hobby Japan" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Ignition Model" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/ignitionmodel" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/ignitionmodel.png" alt="Ignition Model" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Tiny" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/tiny" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/tiny.png" alt="Tiny" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Spark Model" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/sparkmodel" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/sparky.png" alt="Spark Model" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Unique Model" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/uniquemodel" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/unique-model.png" alt="Unique Model" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Kyosho" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/kyosho" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="assets/brands/kyosho.png" alt="Kyosho" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="BM Creations" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/bmcreations" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/bmcreations.png" alt="BM Creations" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
-    <button class="glossW" data-filter-brand="Works" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
+    </a>
+    <a class="glossW" href="/works" style="display:flex;align-items:center;justify-content:center;border-radius:22px;padding:10px;width:97px;height:102px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25);box-shadow:0 6px 18px rgba(0,0,0,.08);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);overflow:hidden;">
       <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/works.png" alt="Works" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;">
-    </button>
+    </a>
   </div>
 
 
   <div id="newarrivals" style="padding:8px 5vw 10px;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;">
-    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">New Arrivals</div>
+    <h2 style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;margin:0;">New Arrivals</h2>
     <a href="/new-arrivals/" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
   </div>
   <div id="newArrivalsGrid" style="display:flex;gap:20px;overflow-x:auto;padding:8px 5vw 20px;position:relative;z-index:1;">
@@ -201,7 +203,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
   </div>
 
   <div id="stock" style="padding:28px 5vw 10px;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;">
-    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">Instock</div>
+    <h2 style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;margin:0;">Instock</h2>
     <a href="/instock" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
   </div>
   <div id="stockGrid" style="display:flex;gap:20px;overflow-x:auto;padding:8px 5vw 20px;position:relative;z-index:1;">
@@ -209,13 +211,13 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
   </div>
 
   <div id="preorder" style="padding:28px 5vw 10px;display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1;">
-    <div style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;">PreOrder</div>
+    <h2 style="font-size:1.3rem;letter-spacing:1px;text-transform:uppercase;font-weight:400;margin:0;">PreOrder</h2>
     <a href="/preorder" style="font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#555;">View All →</a>
   </div>
   <div id="preorderGrid" style="display:flex;gap:20px;overflow-x:auto;padding:8px 5vw 44px;position:relative;z-index:1;">
     <div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div><div class="skel-card"></div>
   </div>
-
+  </main>
 
   <footer style="margin:20px 20px 20px;border-radius:34px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 60px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);position:relative;z-index:1;">
     <div style="padding:22px 48px;display:flex;justify-content:center;border-bottom:1px solid rgba(255,255,255,.5);">
@@ -230,7 +232,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
         <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64CAST_LOGO_B.png" alt="64CAST" style="height:30px;width:auto;object-fit:contain;margin-bottom:18px;">
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Stay Updated</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <input id="newsletterInput" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
+          <input id="newsletterInput" aria-label="Your WhatsApp number" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
           <button id="joinBtn" class="glossO" style="height:42px;padding:0 22px;border-radius:999px;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:550;">Join</button>
         </div>
         <div style="font-size:.72rem;color:#888;line-height:1.6;">Get new arrivals and limited model alerts.</div>
@@ -243,16 +245,16 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Explore</div>
         <a href="/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Home</a>
-        <a href="/new-arrivals" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
+        <a href="/new-arrivals/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
         <a href="/instock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Instock</a>
         <a href="/preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
-        <a href="/events" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
-        <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
+        <a href="/events/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
+        <a href="/faq/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
       </div>
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Collection</div>
-        <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">No Upfront Payment</a>
-        <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">WhatsApp Confirmation</a>
+        <a href="/faq/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">No Upfront Payment</a>
+        <a href="/faq/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">WhatsApp Confirmation</a>
       </div>
     </div>
     <div style="padding:18px 48px;text-align:center;border-top:1px solid rgba(255,255,255,.5);color:#999;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;">© 2026 64CAST</div>
@@ -263,13 +265,13 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       <div style="position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;">
         <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#888;font-weight:500;">Menu</div>
-        <button id="navClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="navClose" aria-label="Close menu" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
       <div style="display:none;align-items:center;gap:8px;height:40px;border-radius:999px;padding:0 14px;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.08);margin-bottom:14px;" id="navSearchWrap">
         <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#555;fill:none;stroke-width:1.6;flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-        <input id="navSearchInput" placeholder="Search model, brand..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.75rem;color:#0a0a0a;width:100%;">
+        <input id="navSearchInput" aria-label="Search products" placeholder="Search model, brand..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.75rem;color:#0a0a0a;width:100%;">
       </div>
       <a href="/" class="navlink">Home</a>
       <a href="/new-arrivals/" class="navlink">New Arrivals</a>
@@ -279,8 +281,8 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       </details>
       <a href="/instock" class="navlink">Instock</a>
       <a href="/preorder" class="navlink">Pre-Order</a>
-      <a href="/events" class="navlink">Events</a>
-      <a href="/faq" class="navlink">FAQ</a>
+      <a href="/events/" class="navlink">Events</a>
+      <a href="/faq/" class="navlink">FAQ</a>
     </div>
   </div>
 
@@ -289,7 +291,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       <div style="position:absolute;top:0;left:0;right:0;height:35%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;">
         <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Your Cart</div>
-        <button id="cartClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="cartClose" aria-label="Close cart" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -305,7 +307,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
       </div>
       <div id="cartReviewView" style="flex:1;display:none;flex-direction:column;min-height:0;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <button id="reviewBackBtn" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <button id="reviewBackBtn" aria-label="Back to cart" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"></path></svg>
           </button>
           <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Review Order</div>
@@ -321,7 +323,7 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
     <div id="detailPanel" style="position:absolute;top:0;right:0;bottom:0;width:420px;max-width:92vw;overflow-y:auto;overscroll-behavior:contain;background:rgba(255,255,255,.97);backdrop-filter:none;-webkit-backdrop-filter:none;border-left:1px solid rgba(255,255,255,.9);box-shadow:-16px 0 70px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.9);padding:26px;display:flex;flex-direction:column;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-shrink:0;">
         <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Product Details</div>
-        <button id="detailClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="detailClose" aria-label="Close product details" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -339,6 +341,7 @@ const fallbackImg = "/assets/no-image.png";
 function statusOf(p){
   const s = (p.STATUS||'').toLowerCase().replace(/[\s_-]+/g,'');
   if (s==='soldout'||s==='outofstock'||s==='out'||s==='sold') return 'sold';
+  if (Number(p.QTY||0) <= 0) return 'sold';
   if (s==='preorder'||s==='preorders') return 'preorder';
   return 'currentstock';
 }
@@ -379,24 +382,27 @@ function bindAdd(container){
     setTimeout(() => btn.classList.remove('pulse'), 400);
   }));
   container.querySelectorAll('.product-card[data-product]').forEach(card => {
-    card.addEventListener('click', () => openProductDetail(JSON.parse(card.dataset.product)));
+    card.addEventListener('click', e => { if (newTabClick(e)) return; e.preventDefault(); openProductDetail(JSON.parse(card.dataset.product)); });
   });
 }
 
+const escAttr = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+// Product links open the side panel; ctrl/cmd/shift-click still opens the product page
+const newTabClick = e => e.ctrlKey || e.metaKey || e.shiftKey;
 function cardHtml(p){
   const imgs = p.imgs && p.imgs.length ? p.imgs : [p.img];
   return `
     <div class="product-card" data-product='${JSON.stringify(p).replace(/'/g,"&apos;")}' style="flex:0 0 220px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 12px 30px rgba(0,0,0,.06);">
       <div style="position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;cursor:pointer;">
-        <img src="${imgs[0]}" data-imgs='${JSON.stringify(imgs)}' data-cur="0" alt="${p.name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;touch-action:pan-y;" onerror="this.onerror=null;this.src='${fallbackImg}'"${imgs.length>1 ? ` onmouseenter="this.dataset.hoverCur=this.dataset.cur; this.dataset.cur=1; this.src=JSON.parse(this.dataset.imgs)[1];" onmouseleave="this.dataset.cur=this.dataset.hoverCur||0; this.src=JSON.parse(this.dataset.imgs)[Number(this.dataset.cur)];"` : ''}>
+        <a href="/product/${encodeURIComponent(p.id||'')}" tabindex="-1" style="display:block;width:100%;height:100%;"><img src="${imgs[0]}" data-imgs='${JSON.stringify(imgs).replace(/'/g,"&apos;")}' data-cur="0" alt="${escAttr(p.name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;touch-action:pan-y;" onerror="this.onerror=null;this.src='${fallbackImg}'"${imgs.length>1 ? ` onmouseenter="this.dataset.hoverCur=this.dataset.cur; this.dataset.cur=1; this.src=JSON.parse(this.dataset.imgs)[1];" onmouseleave="this.dataset.cur=this.dataset.hoverCur||0; this.src=JSON.parse(this.dataset.imgs)[Number(this.dataset.cur)];"` : ''}></a>
         ${p.badge ? `<div style="position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:.44rem;letter-spacing:1px;text-transform:uppercase;font-weight:550;background:rgba(255,255,255,.8);color:${p.badgeColor};">${p.badge}</div>` : ''}
       </div>
       <div style="padding:12px 14px 14px;">
         <div style="font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#555;">${p.brand}</div>
-        <div style="font-size:.88rem;font-weight:500;margin:3px 0 10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+        <div style="font-size:.88rem;font-weight:500;margin:3px 0 10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><a href="/product/${encodeURIComponent(p.id||'')}" style="color:inherit;">${p.name}</a></div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
           <div style="font-size:.92rem;font-weight:500;white-space:nowrap;">${p.price}</div>
-          <button class="addbtn" style="background:rgba(255,255,255,.9);border:1px solid #eee;" data-add='${JSON.stringify({id:p.id,name:p.name,brand:p.brand,price:p.price,priceValue:p.priceValue,img:p.img})}'>
+          <button class="addbtn" aria-label="Add ${escAttr(p.name)} to cart" style="background:rgba(255,255,255,.9);border:1px solid #eee;" data-add='${JSON.stringify({id:p.id,name:p.name,brand:p.brand,price:p.price,priceValue:p.priceValue,img:p.img}).replace(/'/g,"&apos;")}'>
             <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#0a0a0a;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
           </button>
         </div>
@@ -443,7 +449,7 @@ fetch(API_URL, { method: 'GET', cache: 'no-store' })
   .catch(() => {
     ['newArrivalsGrid','stockGrid','preorderGrid'].forEach(id => {
       const el = document.getElementById(id);
-      if (el) el.innerHTML = '<div style="width:100%;text-align:center;padding:40px 0;color:#999;font-size:.85rem;">Could not load stock right now. Please refresh.</div>';
+      if (el && !el.querySelector('.product-card')) el.innerHTML = '<div style="width:100%;text-align:center;padding:40px 0;color:#999;font-size:.85rem;">Could not load stock right now. Please refresh.</div>';
     });
   });
 
@@ -519,7 +525,8 @@ function openProductDetail(card){
   const detailContent = document.getElementById('detailContent');
   const name = card.name || product['PRODUCT NAME'] || '';
   const candidateImgs = (card.imgs && card.imgs.length ? card.imgs : [card.img || fallbackImg]);
-  detailContent.innerHTML = '<div style="text-align:center;padding:60px 0;color:#999;font-size:.8rem;">Loading...</div>';
+  // Product pages arrive with their details already in the HTML - keep them until the full version is ready
+  if (!detailContent.querySelector('[data-ssr]')) detailContent.innerHTML = '<div style="text-align:center;padding:60px 0;color:#999;font-size:.8rem;">Loading...</div>';
   overlay.classList.add('open');
   const checkImg = src => new Promise(resolve => { const im = new Image(); im.onload = () => resolve(src); im.onerror = () => resolve(null); im.src = src; });
   Promise.all(candidateImgs.map(checkImg)).then(results => {
@@ -527,23 +534,35 @@ function openProductDetail(card){
     renderDetailBody(card, name, imgs.length ? imgs : [fallbackImg]);
   });
 }
+// Same wording as the listing pages, so a shared link shows the same status and arrival time
+function detailEta(card){
+  if (card.status === 'sold') return '';
+  if (String((card.raw && card.raw.STATUS) || '').toLowerCase() === 'readytocollect') return 'Ready to Collect';
+  return card.status === 'preorder' ? ((card.raw && card.raw.ETA) || 'TBD') : '< 15 Days';
+}
+function detailStatus(card){
+  const label = card.status === 'sold' ? 'Sold' : card.status === 'preorder' ? 'Pre-Order' : 'Instock';
+  const eta = detailEta(card);
+  return eta === 'Ready to Collect' ? eta : label + (eta ? ' · ' + eta : '');
+}
 function renderDetailBody(card, name, imgs){
   const detailContent = document.getElementById('detailContent');
   let curImg = 0;
+  const tag = window.__PRODUCT_ROUTE_MODEL__ && window.__PRODUCT_ROUTE_MODEL__ === card.id ? 'h1' : 'h2';
   detailContent.innerHTML = `
     <div id="detailImgWrap" style="aspect-ratio:1/1;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:20px;position:relative;touch-action:none;">
       <img id="detailImg" src="${imgs[0]}" alt="${name}" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null;this.src='${fallbackImg}'">
       ${imgs.length > 1 ? `
       <button id="detailPrevBtn" aria-label="Previous image" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#0a0a0a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"></path></svg></button>
       <button id="detailNextBtn" aria-label="Next image" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#0a0a0a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 18l6-6-6-6"></path></svg></button>
-      <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">${imgs.map((img,i) => `<button data-dot="${i}" style="width:8px;height:8px;border-radius:50%;background:${i===0?'#0a0a0a':'rgba(10,10,10,.3)'};border:none;cursor:pointer;"></button>`).join('')}</div>` : ''}
+      <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">${imgs.map((img,i) => `<button data-dot="${i}" aria-label="Show image ${i+1}" style="width:8px;height:8px;border-radius:50%;background:${i===0?'#0a0a0a':'rgba(10,10,10,.3)'};border:none;cursor:pointer;"></button>`).join('')}</div>` : ''}
     </div>
     <div style="border-bottom:1px solid rgba(10,10,10,.1);padding-bottom:16px;margin-bottom:16px;">
       <div style="font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:#888;margin-bottom:6px;cursor:${card.brand?'pointer':'default'};text-decoration:${card.brand?'underline':'none'};text-underline-offset:3px;" id="detailBrandLink">${card.brand||''}</div>
-      <div style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin-bottom:10px;">${name}</div>
+      <${tag} style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin:0 0 10px;">${name}</${tag}>
       <div style="font-size:1rem;font-weight:500;margin-bottom:10px;">${card.price||''}</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-        <div style="display:inline-block;padding:5px 10px;border-radius:6px;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;background:rgba(240,112,14,.15);color:#dd5912;">${card.badge||''}</div>
+        <div style="display:inline-block;padding:5px 10px;border-radius:6px;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;background:rgba(240,112,14,.15);color:#dd5912;">${detailStatus(card)}</div>
         <button id="detailShareBtn" aria-label="Share product" style="width:32px;height:32px;border-radius:999px;border:1px solid rgba(10,10,10,.12);background:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
           <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#0a0a0a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"></line><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"></line></svg>
         </button>
@@ -554,7 +573,7 @@ function renderDetailBody(card, name, imgs){
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-size:.75rem;line-height:1.6;">
         <div><span style="color:#888;">Model</span><br>${card.id||''}</div>
         <div><span style="color:#888;">Vehicle</span><br>${card.carbrand||'—'}</div>
-        <div><span style="color:#888;">Est. Arrival</span><br>${(card.raw && card.raw.ETA) || '—'}</div>
+        <div><span style="color:#888;">Est. Arrival</span><br>${detailEta(card) || '—'}</div>
       </div>
     </div>
     <button id="detailAddBtn" class="glossO" ${card.status==='sold' ? 'disabled' : ''} style="width:100%;height:48px;border-radius:999px;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;font-weight:550;${card.status==='sold' ? 'opacity:.5;cursor:not-allowed;' : ''}">${card.status==='sold' ? 'Sold Out' : 'Add to Cart'}</button>
@@ -633,11 +652,6 @@ document.getElementById('cartOverlay').addEventListener('click', e => { if (e.ta
 document.getElementById('detailClose').addEventListener('click', closeProductDetail);
 document.getElementById('productDetailOverlay').addEventListener('click', e => { if (e.target.id === 'productDetailOverlay') closeProductDetail(); });
 document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); jumpTo(el.dataset.jump); }));
-const BRAND_SLUGS = {'Hot Wheels':'hotwheels','Mini GT':'minigt','Tarmac Works':'tarmacworks','Inno64':'inno64','PopRace':'poprace','BBR Models':'bbrmodels','CM Model':'cmmodel','Hobby Japan':'hobbyjapan','Ignition Model':'ignitionmodel','Kaido House':'kaidohouse','Lego':'lego','Motorhelix':'motorhelix','ARbox':'arbox','Trends Hobby':'trendshobby','American Diorama':'americandiorama','GCD':'gcd','Tiny':'tiny','Spark Model':'sparkmodel','Unique Model':'uniquemodel','PGM':'pgm','Kyosho':'kyosho','BM Creations':'bmcreations','Works':'works'};
-document.querySelectorAll('[data-filter-brand]').forEach(btn => btn.addEventListener('click', () => {
-  const name = btn.dataset.filterBrand;
-  window.location.href = BRAND_SLUGS[name] ? '/' + BRAND_SLUGS[name] : '/current-stock/?brand=' + encodeURIComponent(name);
-}));
 [['navOverlay',closeNav],['cartOverlay',closeCart],['productDetailOverlay',closeProductDetail]].forEach(([id,close]) => {
   const ov = document.getElementById(id);
   let sx = 0;
@@ -685,7 +699,7 @@ document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
   renderCart();
 });
 
-renderStock();
+if (allProductsFull.length) renderStock(); // otherwise keep the rows already in the page until stock loads
 
 // Show the product's own link (/product/<model>) in the address bar while its panel is open
 (function(){
@@ -745,7 +759,7 @@ renderCart();
 .hmHero{position:relative;height:560px;margin:0 0 36px;background:#111 center 40%/cover no-repeat;display:flex;align-items:flex-end;z-index:1;}
 .hmHero:before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.62));}
 .hmHero .in{position:relative;padding:0 5vw 56px;color:#fff;}
-.hmHero h1{font-size:3rem;letter-spacing:6px;text-transform:uppercase;font-weight:400;line-height:1.1;margin:0 0 22px;color:#fff;}
+.hmHero :is(h1,.h1){font-size:3rem;letter-spacing:6px;text-transform:uppercase;font-weight:400;line-height:1.1;margin:0 0 22px;color:#fff;}
 .hmHero a{display:inline-block;background:#fff;color:#0a0a0a;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;padding:14px 26px;margin:0 10px 10px 0;}
 .hmHero a.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid){gap:14px!important;}
@@ -754,12 +768,12 @@ renderCart();
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:first-child img{mix-blend-mode:multiply;}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:first-child > div{background:#fff!important;color:#0a0a0a!important;border-radius:0!important;font-size:.5rem!important;letter-spacing:1.6px!important;padding:4px 8px!important;top:10px!important;left:10px!important;font-weight:500!important;}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:nth-child(2){padding:12px 2px 6px!important;}
-:is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:nth-child(2) > div:first-child{font-size:.58rem!important;letter-spacing:1.4px!important;text-transform:uppercase;color:#8a8a8a!important;}
+:is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:nth-child(2) > div:first-child{font-size:.58rem!important;letter-spacing:1.4px!important;text-transform:uppercase;color:#6b6b6b!important;}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:nth-child(2) > div:nth-child(2){text-transform:uppercase;font-size:.8rem!important;letter-spacing:.6px;font-weight:500!important;margin:4px 0 6px!important;}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .product-card > div:nth-child(2) > div:last-child > div:first-child{font-size:.78rem!important;font-weight:400!important;}
 :is(#newArrivalsGrid,#stockGrid,#preorderGrid) .addbtn{border:none!important;background:transparent!important;box-shadow:none!important;}
-:is(#newarrivals,#stock,#preorder) > div:first-child{letter-spacing:3px!important;}
-:is(#newarrivals,#stock,#preorder) > div:first-child sup{font-size:.62rem;letter-spacing:0;margin-left:5px;}
+:is(#newarrivals,#stock,#preorder) > h2{letter-spacing:3px!important;}
+:is(#newarrivals,#stock,#preorder) > h2 sup{font-size:.62rem;letter-spacing:0;margin-left:5px;}
 :is(#newarrivals,#stock,#preorder) > a{color:#0a0a0a!important;text-decoration:underline;text-underline-offset:4px;}
 .hmEv{display:grid;grid-template-columns:1.2fr 1fr;margin:30px 5vw 50px;background:#f3f3f3;position:relative;z-index:1;}
 .hmEv .ph{min-height:340px;background:#ccc center/cover no-repeat;display:block;}
@@ -770,7 +784,7 @@ renderCart();
 .hmEv .tx a{align-self:flex-start;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:#0a0a0a;border-bottom:1px solid #0a0a0a;padding-bottom:3px;}
 @media (max-width:760px){
   .hmHero{height:440px;}
-  .hmHero h1{font-size:1.8rem;letter-spacing:4px;}
+  .hmHero :is(h1,.h1){font-size:1.8rem;letter-spacing:4px;}
   .hmHero .in{padding-bottom:36px;}
   .hmEv{grid-template-columns:1fr;margin:24px 16px 40px;}
   .hmEv .ph{min-height:220px;}
@@ -808,8 +822,8 @@ renderCart();
     var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
     var meta = [e.dateLabel || e.date, e.location].filter(Boolean).join(' · ');
     var el = document.createElement('div'); el.className = 'hmEv';
-    el.innerHTML = '<a class="ph" href="/events" aria-label="See the event gallery"' + (img ? ' style="background-image:url(' + esc(img.src) + ')"' : '') + '></a>' +
-      '<div class="tx"><div class="k">Latest Event</div><h2>' + esc(e.title) + '</h2><div class="m">' + esc(meta) + '</div><a href="/events">See the gallery →</a></div>';
+    el.innerHTML = '<a class="ph" href="/events/" aria-label="See the event gallery"' + (img ? ' style="background-image:url(' + esc(img.src) + ')"' : '') + '></a>' +
+      '<div class="tx"><div class="k">Latest Event</div><h2>' + esc(e.title) + '</h2><div class="m">' + esc(meta) + '</div><a href="/events/">See the gallery →</a></div>';
     anchor.parentNode.insertBefore(el, anchor.nextSibling);
   }).catch(function(){});
 })();

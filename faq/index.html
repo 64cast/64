@@ -201,7 +201,7 @@ button{font-family:var(--font);cursor:pointer}
         <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64CAST_LOGO_B.png" alt="64CAST" style="height:30px;width:auto;object-fit:contain;margin-bottom:18px;">
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Stay Updated</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <input id="newsletterInput" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
+          <input id="newsletterInput" aria-label="Your WhatsApp number" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
           <button id="joinBtn" class="glossO" style="height:42px;padding:0 22px;border-radius:999px;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;">Join</button>
         </div>
         <div style="font-size:.72rem;color:#888;line-height:1.6;">Get new arrivals and limited model alerts.</div>
@@ -214,11 +214,11 @@ button{font-family:var(--font);cursor:pointer}
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Explore</div>
         <a href="/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Home</a>
-        <a href="/new-arrivals" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
+        <a href="/new-arrivals/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
         <a href="/instock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Instock</a>
         <a href="/preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
-        <a href="/events" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
-        <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
+        <a href="/events/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
+        <a href="/faq/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
       </div>
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Collection</div>
@@ -234,15 +234,15 @@ button{font-family:var(--font);cursor:pointer}
       <div style="position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;">
         <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#888;font-weight:600;">Menu</div>
-        <button id="navClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="navClose" aria-label="Close menu" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
       <a href="/" class="navlink">Home</a>
-      <a href="/new-arrivals" class="navlink">New Arrivals</a>
+      <a href="/new-arrivals/" class="navlink">New Arrivals</a>
       <a href="/instock" class="navlink">Instock</a>
-      <a href="/events" class="navlink">Events</a>
-            <a href="/faq" class="navlink" style="font-weight:600;">FAQ</a>
+      <a href="/events/" class="navlink">Events</a>
+            <a href="/faq/" class="navlink" style="font-weight:600;">FAQ</a>
     </div>
   </div>
 

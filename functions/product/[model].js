@@ -1,5 +1,6 @@
+import { SITE, loadProducts, notFound, esc, statusKey, breadcrumb, addToHead } from "../_seo.js";
+import { findBrand } from "../[brand].js";
 
-const DEFAULT_PRODUCT_API_URL = "https://64cast-products-api.trailsec5.workers.dev";
 const FALLBACK_IMAGE = "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_LOGO_Falcon.png";
 
 export async function onRequest(context) {
@@ -7,44 +8,21 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const model = decodeURIComponent(params.model || "").trim();
 
-  const origin = url.origin;
-  // The product catalog is only embedded on the homepage (EMBEDDED_NEW_PRODUCT_LIST) —
-  // current-stock/pre-order/new-arrivals pages fetch it client-side and have nothing to scrape.
-  const indexUrl = new URL("/", origin);
-  const indexRes = await env.ASSETS.fetch(new Request(indexUrl.toString(), request));
+  // Unknown models get a real "not found" page. If the product list can't be reached, show the shop as before.
+  const products = await loadProducts(env);
+  const product = products ? products.find((p) => productModel(p) === model) || null : null;
+  if (products && !product) return notFound(context);
+
+  const indexRes = await env.ASSETS.fetch(new Request(new URL("/", url.origin).toString(), request));
   let html = await indexRes.text();
 
+  const origin = SITE;
   const fallback = {
     title: model ? `64CAST — ${model}` : "64CAST",
     description: "64CAST product preview.",
     image: FALLBACK_IMAGE,
     url: `${origin}/product/${encodeURIComponent(model)}`
   };
-
-  let product = null;
-
-  // Try the live API first — it's the freshest source. Fall back to the homepage's
-  // embedded backup catalogue only if the live fetch fails or times out.
-  const apiUrl = env.PRODUCT_API_URL || DEFAULT_PRODUCT_API_URL;
-  try {
-    const apiRes = await fetch(apiUrl, { headers: { "Accept": "application/json" } });
-    const data = await apiRes.json();
-    const list = Array.isArray(data) ? data : (data.products || data.data || []);
-    product = list.find((p) => productModel(p) === model) || null;
-  } catch (e) {}
-
-  if (!product) {
-    try {
-      const match =
-        html.match(/EMBEDDED_NEW_PRODUCT_LIST\s*=\s*(\[[\s\S]*?\]);/) ||
-        html.match(/PRODUCTS\s*=\s*(\[[\s\S]*?\]);/) ||
-        html.match(/allProducts\s*=\s*(\[[\s\S]*?\]);/);
-      if (match) {
-        const list = JSON.parse(match[1]);
-        product = list.find((p) => productModel(p) === model) || null;
-      }
-    } catch (e) {}
-  }
 
   const meta = product ? buildMeta(product, origin, model) : fallback;
 
@@ -82,9 +60,20 @@ export async function onRequest(context) {
         url: meta.url
       }
     };
-    html = html.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u" + "003c")}</script>\n</head>`);
+    html = html.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u" + "003c")}</script>\n</head>`);
   }
-  html = html.replace("</head>", `<script>window.__PRODUCT_ROUTE_MODEL__=${JSON.stringify(model)};</script></head>`);
+  if (product) {
+    const brand = findBrand(productBrand(product));
+    const crumbs = [["Home", "/"]];
+    if (brand) crumbs.push([brand.name, `/${brand.slug === "sparky" ? "sparkmodel" : brand.slug}`]);
+    crumbs.push([productName(product) || model, `/product/${encodeURIComponent(model)}`]);
+    html = addToHead(html, breadcrumb(crumbs));
+    // The product is this page's main heading, so the shop slogan steps down
+    html = html.replace(/<h1>(Limited Pieces[\s\S]*?)<\/h1>/, '<div class="h1">$1</div>');
+    html = html.replace('<div id="productDetailOverlay" class="drawer-overlay">', '<div id="productDetailOverlay" class="drawer-overlay open">');
+    html = html.replace('<div id="detailContent" style="flex:1;"></div>', () => `<div id="detailContent" style="flex:1;">${detailHtml(product, model, brand)}</div>`);
+  }
+  html = html.replace("</head>", () => `<script>window.__PRODUCT_ROUTE_MODEL__=${JSON.stringify(model).replace(/</g, "\\u003c")};</script></head>`);
 
   return new Response(html, {
     status: 200,
@@ -93,6 +82,17 @@ export async function onRequest(context) {
       "cache-control": "public, max-age=300"
     }
   });
+}
+
+function detailHtml(p, model, brand) {
+  const st = statusKey(p);
+  const status = st === "sold" ? "Sold" : st === "preorder" ? `Pre-Order · ${p.ETA || "TBD"}` : String(p.STATUS || "").toLowerCase() === "readytocollect" ? "Ready to Collect" : "Instock · < 15 Days";
+  return `<div data-ssr="1"><div style="aspect-ratio:1/1;background:#fff;border-radius:12px;overflow:hidden;margin-bottom:20px;"><img src="${esc(productImage(p))}" alt="${esc(productName(p))}" style="width:100%;height:100%;object-fit:cover;"></div>` +
+    `<div style="font-size:.62rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">${brand ? `<a href="/${brand.slug === "sparky" ? "sparkmodel" : brand.slug}" style="color:#6b6b6b;">${esc(productBrand(p))}</a>` : esc(productBrand(p))}</div>` +
+    `<h1 style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin:0 0 10px;">${esc(productName(p))}</h1>` +
+    `<div style="font-size:1rem;font-weight:500;margin-bottom:10px;">AED ${Number(p.PRICE || 0)}</div>` +
+    `<div style="display:inline-block;padding:5px 10px;border-radius:6px;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;background:rgba(240,112,14,.15);color:#dd5912;">${esc(status)}</div>` +
+    `<p style="font-size:.75rem;">Model ${esc(model)}${p.CARBRAND ? " · " + esc(p.CARBRAND) : ""}</p></div>`;
 }
 
 function productModel(p) {
