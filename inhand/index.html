@@ -98,7 +98,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 <div style="min-height:100vh;background:#fff;position:relative;">
 
-  <div id="stickyHeader" style="position:sticky;top:0;z-index:100;">
+  <header id="stickyHeader" style="position:sticky;top:0;z-index:100;">
     <div class="ann" style="text-align:center;padding:8px 16px;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#0a0a0a;border-bottom:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);">
       <a href="https://whatsapp.com/channel/0029VbCuMIU1dAw4M800JY0Y" target="_blank" rel="noopener" style="color:inherit;">Join our <span style="text-decoration:underline;text-underline-offset:3px;font-weight:500;">WhatsApp Community</span> for the latest drops</a>
     </div>
@@ -124,8 +124,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <svg viewBox="0 0 24 24" style="width:15px;height:15px;stroke:#0a0a0a;fill:none;stroke-width:1.6"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
       </button>
     </div>
-  </div>
+  </header>
 
+  <main>
   <div style="padding:24px 40px 24px;position:relative;z-index:auto;">
     <div id="stockContainer" style="display:flex;align-items:flex-start;overflow:visible;background:#fff;">
 
@@ -133,36 +134,36 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <div class="filterDragHandle" style="display:none;width:36px;height:4px;border-radius:999px;background:rgba(0,0,0,.15);margin:0 auto 4px;"></div>
         <div id="filterTitleRow" style="display:none;align-items:center;justify-content:space-between;">
           <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Filters</div>
-          <button id="filterClose" class="glossW" style="width:28px;height:28px;border-radius:999px;display:none;align-items:center;justify-content:center;flex-shrink:0;">
+          <button id="filterClose" aria-label="Close filters" class="glossW" style="width:28px;height:28px;border-radius:999px;display:none;align-items:center;justify-content:center;flex-shrink:0;">
             <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
           </button>
         </div>
         <div>
           <div style="display:flex;align-items:center;gap:6px;height:34px;border-radius:999px;padding:0 12px;background:#f4f4f3;border:1px solid rgba(0,0,0,.06);">
             <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:#555;fill:none;stroke-width:1.6;flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
-            <input id="searchInput" placeholder="Search..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.8rem;color:#0a0a0a;width:100%;">
+            <input id="searchInput" aria-label="Search products" placeholder="Search..." style="border:none;outline:none;background:none;font-family:var(--font);font-size:.8rem;color:#0a0a0a;width:100%;">
           </div>
         </div>
         <div id="statusSection">
-          <div class="lbl" id="statusTitle" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Status</div>
+          <div class="lbl" id="statusTitle" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#6b6b6b;margin-bottom:10px;">Status</div>
           <div id="statusList" style="display:flex;flex-direction:column;gap:8px;"></div>
         </div>
         <div id="brandFilterSection">
-          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Brand</div>
+          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#6b6b6b;margin-bottom:10px;">Brand</div>
           <div id="brandRail" style="display:flex;flex-direction:column;gap:2px;"></div>
         </div>
         <div>
-          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Price</div>
+          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#6b6b6b;margin-bottom:10px;">Price</div>
           <div class="price-track-wrap">
             <div class="price-track-bg"></div>
             <div class="price-track-fill" id="priceTrackFill"></div>
-            <input id="priceMin" type="range" min="0" max="500" value="0">
-            <input id="priceMax" type="range" min="0" max="500" value="500">
+            <input id="priceMin" aria-label="Minimum price" type="range" min="0" max="500" value="0">
+            <input id="priceMax" aria-label="Maximum price" type="range" min="0" max="500" value="500">
           </div>
           <div id="priceLabel" style="font-size:.78rem;color:#555;margin-top:10px;display:flex;justify-content:space-between;"></div>
         </div>
         <div>
-          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Vehicle Brand</div>
+          <div class="lbl" style="font-size:.66rem;letter-spacing:1.5px;text-transform:uppercase;color:#6b6b6b;margin-bottom:10px;">Vehicle Brand</div>
           <div id="vehicleBrandRail" style="display:flex;flex-direction:column;gap:2px;"></div>
         </div>
       </aside>
@@ -183,7 +184,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
           <div id="activePills" style="display:flex;gap:8px;flex-wrap:wrap;"></div>
           <div id="sortWrap" style="display:flex;align-items:center;gap:8px;font-size:.8rem;color:#666;letter-spacing:.3px;flex-shrink:0;">
             Sort by
-            <select id="sortSelect" style="border:none;background:none;height:24px;padding:0 14px 0 0;font-family:var(--font);font-size:.8rem;font-weight:500;letter-spacing:.3px;color:#0a0a0a;cursor:pointer;">
+            <select id="sortSelect" aria-label="Sort by" style="border:none;background:none;height:24px;padding:0 14px 0 0;font-family:var(--font);font-size:.8rem;font-weight:500;letter-spacing:.3px;color:#0a0a0a;cursor:pointer;">
               <option value="newest">Newest ↓</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
@@ -197,6 +198,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       </div>
     </div>
   </div>
+  </main>
 
   <footer id="siteFooter" style="margin:20px 20px 20px;border-radius:34px;overflow:hidden;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);box-shadow:0 20px 60px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:none;-webkit-backdrop-filter:none;position:relative;z-index:1;">
     <div style="padding:22px 48px;display:flex;justify-content:center;border-bottom:1px solid rgba(255,255,255,.5);">
@@ -211,7 +213,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
         <img src="https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64CAST_LOGO_B.png" alt="64CAST" style="height:30px;width:auto;object-fit:contain;margin-bottom:18px;">
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:10px;">Stay Updated</div>
         <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <input id="newsletterInput" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
+          <input id="newsletterInput" aria-label="Your WhatsApp number" placeholder="Your WhatsApp number" style="flex:1;height:42px;border-radius:999px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.5);font-family:var(--font);font-size:.74rem;color:#0a0a0a;outline:none;">
           <button id="joinBtn" class="glossO" style="height:42px;padding:0 22px;border-radius:999px;font-size:.62rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:550;">Join</button>
         </div>
         <div style="font-size:.72rem;color:#888;line-height:1.6;">Get new arrivals and limited model alerts.</div>
@@ -224,11 +226,11 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Explore</div>
         <a href="/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Home</a>
-        <a href="/new-arrivals" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
+        <a href="/new-arrivals/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">New Arrivals</a>
         <a href="/instock" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Instock</a>
         <a href="/preorder" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Pre-Order</a>
-        <a href="/events" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
-        <a href="/faq" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
+        <a href="/events/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;margin-bottom:12px;">Events</a>
+        <a href="/faq/" style="display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:#333;">FAQ</a>
       </div>
       <div>
         <div style="font-size:.55rem;letter-spacing:2.5px;text-transform:uppercase;color:#888;margin-bottom:14px;">Collection</div>
@@ -249,12 +251,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div style="position:absolute;top:0;left:0;right:0;height:45%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;">
         <div style="font-size:.62rem;letter-spacing:3px;text-transform:uppercase;color:#888;font-weight:500;">Menu</div>
-        <button id="navClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="navClose" aria-label="Close menu" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
       <a href="/" class="navlink">Home</a>
-      <a href="/new-arrivals" class="navlink">New Arrivals</a>
+      <a href="/new-arrivals/" class="navlink">New Arrivals</a>
       <details style="border:none;">
         <summary class="navlink" style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">Shop By Brand<svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#888;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9l6 6 6-6"></path></svg></summary>
         <div style="display:flex;flex-direction:column;"><a href="/hotwheels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hot Wheels</a><a href="/minigt" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Mini GT</a><a href="/tarmacworks" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tarmac Works</a><a href="/inno64" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Inno64</a><a href="/poprace" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PopRace</a><a href="/bbrmodels" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BBR Models</a><a href="/cmmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">CM Model</a><a href="/hobbyjapan" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Hobby Japan</a><a href="/ignitionmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Ignition Model</a><a href="/kaidohouse" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kaido House</a><a href="/lego" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Lego</a><a href="/motorhelix" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Motorhelix</a><a href="/arbox" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">ARbox</a><a href="/trendshobby" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Trends Hobby</a><a href="/americandiorama" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">American Diorama</a><a href="/gcd" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">GCD</a><a href="/tiny" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Tiny</a><a href="/sparkmodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Spark Model</a><a href="/uniquemodel" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Unique Model</a><a href="/pgm" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">PGM</a><a href="/kyosho" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Kyosho</a><a href="/bmcreations" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">BM Creations</a><a href="/works" style="display:block;padding:9px 8px 9px 20px;font-size:.82rem;text-transform:uppercase;letter-spacing:.5px;color:#555;">Works</a></div>
@@ -262,8 +264,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <a href="/instock" class="navlink">Instock</a>
       <a href="/inhand" class="navlink">Inhand</a>
       <a href="/preorder" class="navlink">Pre-Order</a>
-      <a href="/events" class="navlink">Events</a>
-            <a href="/faq" class="navlink">FAQ</a>
+      <a href="/events/" class="navlink">Events</a>
+            <a href="/faq/" class="navlink">FAQ</a>
     </div>
   </div>
 
@@ -272,7 +274,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div style="position:absolute;top:0;left:0;right:0;height:35%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;">
         <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Your Cart</div>
-        <button id="cartClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="cartClose" aria-label="Close cart" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -288,7 +290,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       </div>
       <div id="cartReviewView" style="flex:1;display:none;flex-direction:column;min-height:0;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
-          <button id="reviewBackBtn" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <button id="reviewBackBtn" aria-label="Back to cart" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
             <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"></path></svg>
           </button>
           <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Review Order</div>
@@ -305,7 +307,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
       <div style="position:absolute;top:0;left:0;right:0;height:35%;background:linear-gradient(180deg,rgba(255,255,255,.4),transparent);pointer-events:none;"></div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;position:relative;flex-shrink:0;">
         <div style="font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;">Product Details</div>
-        <button id="detailClose" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
+        <button id="detailClose" aria-label="Close product details" class="glossW" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;">
           <svg viewBox="0 0 24 24" style="width:13px;height:13px;stroke:#0a0a0a;fill:none;stroke-width:1.6;stroke-linecap:round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -317,19 +319,6 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 <script>
 const API_URL = 'https://64cast-products-api.trailsec5.workers.dev';
-const EMBEDDED_DEMO_PRODUCTS = [
-  {"MODEL NO.":"MGT00789","PRODUCT NAME":"Toyota AE86 Trueno Initial D","BRAND":"Mini GT","CARBRAND":"Toyota","PRICE":92,"STATUS":"inhand","SORTORDER":0,"NEW":true,"QTY":3,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"MGT00456","PRODUCT NAME":"Nissan Skyline GT-R R34 V-Spec II Nur","BRAND":"Mini GT","CARBRAND":"Nissan","PRICE":95,"STATUS":"currentstock","SORTORDER":1,"NEW":true,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"INN64-021","PRODUCT NAME":"Honda Civic EG6 SiR-II","BRAND":"Inno64","CARBRAND":"Honda","PRICE":88,"STATUS":"currentstock","SORTORDER":2,"NEW":true,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"BBR-F1-16","PRODUCT NAME":"1/43 F1 Ferrari SF-24 #16 Charles Leclerc","BRAND":"Bburago","CARBRAND":"Ferrari","PRICE":50,"STATUS":"currentstock","SORTORDER":3,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"KH-SUP-01","PRODUCT NAME":"Toyota Supra MK4 Kaido Racer","BRAND":"Kaido House","CARBRAND":"Toyota","PRICE":75,"STATUS":"currentstock","SORTORDER":4,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"CM-LFA-01","PRODUCT NAME":"Lexus LFA Nurburgring Edition","BRAND":"CM Model","CARBRAND":"Lexus","PRICE":110,"STATUS":"currentstock","SORTORDER":5,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"MH-RX7-01","PRODUCT NAME":"Mazda RX-7 FD3S Veilside","BRAND":"Motorhelix","CARBRAND":"Mazda","PRICE":98,"STATUS":"currentstock","SORTORDER":6,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"HJ-R32-01","PRODUCT NAME":"Nissan Skyline GT-R R32 Group A","BRAND":"Hobby Japan","CARBRAND":"Nissan","PRICE":102,"STATUS":"currentstock","SORTORDER":7,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"LEGO-CIV-01","PRODUCT NAME":"Speed Champions Civic Type R","BRAND":"Lego","CARBRAND":"Honda","PRICE":45,"STATUS":"currentstock","SORTORDER":8,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"TW-GR-01","PRODUCT NAME":"Toyota GR Supra Global64 Racing","BRAND":"Tarmac Works","CARBRAND":"Toyota","PRICE":120,"STATUS":"preorder","SORTORDER":9,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""},
-  {"MODEL NO.":"PR-GTR-35","PRODUCT NAME":"Nissan GT-R R35 Liberty Walk","BRAND":"PopRace","CARBRAND":"Nissan","PRICE":105,"STATUS":"preorder","SORTORDER":10,"NEW":false,"QTY":5,"IMG1":"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23e6e6e6%22%2F%3E%3C%2Fsvg%3E","IMG2":""}
-];
 const IMAGE_BASE_URL = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/';
 const WA_NUMBER = '971552112588';
 const IS_PREORDER = false;
@@ -440,7 +429,7 @@ function renderBrandRail(){
   let html = shown.map(b => `<button class="railitem ${activeBrand===b?'active':''}" data-brand="${b}">${b}</button>`).join('');
   if (rest.length) {
     const restActive = rest.includes(activeBrand);
-    html += `<button class="railitem" id="brandMoreToggle" style="color:#888;">${restActive ? 'Show less' : '+ ' + rest.length + ' more'}</button>`;
+    html += `<button class="railitem" id="brandMoreToggle" style="color:#6b6b6b;">${restActive ? 'Show less' : '+ ' + rest.length + ' more'}</button>`;
     html += `<div id="brandMoreList" style="display:${restActive?'flex':'none'};flex-direction:column;">${rest.map(b => `<button class="railitem ${activeBrand===b?'active':''}" data-brand="${b}">${b}</button>`).join('')}</div>`;
   }
   rail.innerHTML = html;
@@ -469,7 +458,7 @@ function renderVehicleBrandRail(){
   let html = shown.map(b => `<button class="railitem ${activeVehicleBrand===b?'active':''}" data-vbrand="${b}">${b}</button>`).join('');
   if (rest.length) {
     const restActive = rest.includes(activeVehicleBrand);
-    html += `<button class="railitem" id="vbrandMoreToggle" style="color:#888;">${restActive ? 'Show less' : '+ ' + rest.length + ' more'}</button>`;
+    html += `<button class="railitem" id="vbrandMoreToggle" style="color:#6b6b6b;">${restActive ? 'Show less' : '+ ' + rest.length + ' more'}</button>`;
     html += `<div id="vbrandMoreList" style="display:${restActive?'flex':'none'};flex-direction:column;">${rest.map(b => `<button class="railitem ${activeVehicleBrand===b?'active':''}" data-vbrand="${b}">${b}</button>`).join('')}</div>`;
   }
   rail.innerHTML = html;
@@ -518,6 +507,9 @@ function updateFiltersCount(){
   renderActivePills();
 }
 
+const escAttr = v => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;');
+// Product links open the side panel; ctrl/cmd/shift-click still opens the product page
+const newTabClick = e => e.ctrlKey || e.metaKey || e.shiftKey;
 function renderGrid(){
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   const priceMin = Number(document.getElementById('priceMin').value);
@@ -551,9 +543,9 @@ function renderGrid(){
     let pages = [];
     for (let i=1;i<=totalPages;i++) { if (i===1||i===totalPages||Math.abs(i-currentPage)<=1) pages.push(i); else if (pages[pages.length-1]!=='…') pages.push('…'); }
     loadMoreWrap.innerHTML = `
-      <button data-pg="prev" ${currentPage===1?'disabled':''} style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;font-size:.7rem;cursor:pointer;">‹</button>
+      <button data-pg="prev" aria-label="Previous page" ${currentPage===1?'disabled':''} style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;font-size:.7rem;cursor:pointer;">‹</button>
       ${pages.map(p => p==='…' ? `<span style="padding:0 4px;color:#999;font-size:.7rem;">…</span>` : `<button data-pg="${p}" style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid ${p===currentPage?'#0a0a0a':'rgba(0,0,0,.12)'};background:${p===currentPage?'#0a0a0a':'#fff'};color:${p===currentPage?'#fff':'#0a0a0a'};font-size:.7rem;cursor:pointer;">${p}</button>`).join('')}
-      <button data-pg="next" ${currentPage===totalPages?'disabled':''} style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;font-size:.7rem;cursor:pointer;">›</button>`;
+      <button data-pg="next" aria-label="Next page" ${currentPage===totalPages?'disabled':''} style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;border:1px solid rgba(0,0,0,.12);background:#fff;font-size:.7rem;cursor:pointer;">›</button>`;
     loadMoreWrap.querySelectorAll('[data-pg]').forEach(btn => btn.addEventListener('click', () => {
       const v = btn.dataset.pg;
       currentPage = v==='prev' ? currentPage-1 : v==='next' ? currentPage+1 : Number(v);
@@ -577,15 +569,15 @@ function renderGrid(){
     return `
     <div class="product-card" data-product='${JSON.stringify(p).replace(/'/g,"&apos;")}' style="border-radius:18px;overflow:hidden;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.8);box-shadow:0 12px 30px rgba(0,0,0,.06);">
       <div style="position:relative;aspect-ratio:1/1;background:#fff;overflow:hidden;cursor:pointer;">
-        <img src="${imgs[0]}" data-imgs='${JSON.stringify(imgs)}' data-cur="0" alt="${name}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;touch-action:pan-y;filter:${disabled?'grayscale(1)':'none'};" onerror="this.src='${fallbackImg}'"${imgs.length>1 ? ` onmouseenter="this.dataset.hoverCur=this.dataset.cur; this.dataset.cur=1; this.src=JSON.parse(this.dataset.imgs)[1];" onmouseleave="this.dataset.cur=this.dataset.hoverCur||0; this.src=JSON.parse(this.dataset.imgs)[Number(this.dataset.cur)];" ontouchstart="this.dataset.sx=event.touches[0].clientX" ontouchend="var im=JSON.parse(this.dataset.imgs);var dx=event.changedTouches[0].clientX-this.dataset.sx;if(Math.abs(dx)>30){var c=(Number(this.dataset.cur)+(dx<0?1:-1)+im.length)%im.length;this.dataset.cur=c;this.src=im[c];}"` : ''}>
+        <a href="/product/${encodeURIComponent(p['MODEL NO.']||'')}" tabindex="-1" style="display:block;width:100%;height:100%;"><img src="${imgs[0]}" data-imgs='${JSON.stringify(imgs).replace(/'/g,"&apos;")}' data-cur="0" alt="${escAttr(name)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;touch-action:pan-y;filter:${disabled?'grayscale(1)':'none'};" onerror="this.src='${fallbackImg}'"${imgs.length>1 ? ` onmouseenter="this.dataset.hoverCur=this.dataset.cur; this.dataset.cur=1; this.src=JSON.parse(this.dataset.imgs)[1];" onmouseleave="this.dataset.cur=this.dataset.hoverCur||0; this.src=JSON.parse(this.dataset.imgs)[Number(this.dataset.cur)];" ontouchstart="this.dataset.sx=event.touches[0].clientX" ontouchend="var im=JSON.parse(this.dataset.imgs);var dx=event.changedTouches[0].clientX-this.dataset.sx;if(Math.abs(dx)>30){var c=(Number(this.dataset.cur)+(dx<0?1:-1)+im.length)%im.length;this.dataset.cur=c;this.src=im[c];}"` : ''}></a>
         ${badge ? `<div style="position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:.44rem;letter-spacing:1px;text-transform:uppercase;font-weight:550;background:${badge.bg};color:${badge.color};">${badge.label}</div>` : ''}
       </div>
       <div style="padding:12px 14px 14px;">
         <div style="font-size:.64rem;letter-spacing:1px;text-transform:uppercase;color:#555;">${p.BRAND||''}</div>
-        <div class="cardTitle" style="font-size:.88rem;font-weight:500;margin:3px 0 10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${name}</div>
+        <div class="cardTitle" style="font-size:.88rem;font-weight:500;margin:3px 0 10px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"><a href="/product/${encodeURIComponent(p['MODEL NO.']||'')}" style="color:inherit;">${name}</a></div>
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
           <div style="font-size:.92rem;font-weight:500;white-space:nowrap;">AED ${Number(p.PRICE||0)}</div>
-          <button class="addbtn" style="background:rgba(255,255,255,.9);border:1px solid ${disabled?'#ccc':'#eee'};opacity:${disabled?'.5':'1'};" ${disabled?'disabled':''} data-add='${JSON.stringify({id:p['MODEL NO.'],name,brand:p.BRAND||'',price:'AED '+Number(p.PRICE||0),priceValue:Number(p.PRICE||0),img}).replace(/'/g,"&apos;")}'>
+          <button class="addbtn" aria-label="Add ${escAttr(name)} to cart" style="background:rgba(255,255,255,.9);border:1px solid ${disabled?'#ccc':'#eee'};opacity:${disabled?'.5':'1'};" ${disabled?'disabled':''} data-add='${JSON.stringify({id:p['MODEL NO.'],name,brand:p.BRAND||'',price:'AED '+Number(p.PRICE||0),priceValue:Number(p.PRICE||0),img}).replace(/'/g,"&apos;")}'>
               <svg viewBox="0 0 24 24" style="width:11px;height:11px;stroke:#0a0a0a;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
             </button>
         </div>
@@ -600,7 +592,8 @@ function renderGrid(){
   grid.querySelectorAll('[data-add]:not([disabled])').forEach(btn => btn.addEventListener('click', () => { addToCart(JSON.parse(btn.dataset.add)); btn.classList.add('pulse'); setTimeout(() => btn.classList.remove('pulse'), 400); }));
   grid.querySelectorAll('.product-card[data-product]').forEach(card => {
     card.addEventListener('click', (e) => {
-      if(e.target.closest('[data-add]')) return;
+      if(e.target.closest('[data-add]') || newTabClick(e)) return;
+      e.preventDefault();
       openProductDetail(JSON.parse(card.dataset.product));
     });
   });
@@ -712,11 +705,11 @@ function renderDetailBody(product, name, imgs){
         ${imgs.length > 1 ? `
         <button id="detailPrevBtn" aria-label="Previous image" style="position:absolute;top:50%;left:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#0a0a0a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M15 18l-6-6 6-6"></path></svg></button>
         <button id="detailNextBtn" aria-label="Next image" style="position:absolute;top:50%;right:10px;transform:translateY(-50%);width:30px;height:30px;border-radius:999px;border:none;background:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);"><svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:#0a0a0a;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M9 18l6-6-6-6"></path></svg></button>
-        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">${imgs.map((img,i) => `<button data-dot="${i}" style="width:8px;height:8px;border-radius:50%;background:${i===0?'#0a0a0a':'rgba(10,10,10,.3)'};border:none;cursor:pointer;"></button>`).join('')}</div>` : ''}
+        <div style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;">${imgs.map((img,i) => `<button data-dot="${i}" aria-label="Show image ${i+1}" style="width:8px;height:8px;border-radius:50%;background:${i===0?'#0a0a0a':'rgba(10,10,10,.3)'};border:none;cursor:pointer;"></button>`).join('')}</div>` : ''}
       </div>
       <div style="border-bottom:1px solid rgba(10,10,10,.1);padding-bottom:16px;margin-bottom:16px;">
         <div id="detailBrandLink" style="font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:#888;margin-bottom:6px;cursor:pointer;">${product.BRAND||''}</div>
-        <div style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin-bottom:10px;">${name}</div>
+        <h2 style="font-size:1rem;font-weight:400;text-transform:uppercase;line-height:1.4;margin:0 0 10px;">${name}</h2>
         <div style="font-size:1rem;font-weight:500;margin-bottom:10px;">AED ${Number(product.PRICE||0)}</div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
           <div style="display:inline-block;padding:5px 10px;border-radius:6px;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;font-weight:500;background:rgba(240,112,14,.15);color:#dd5912;">${statusLabel(product.STATUS)}${etaLabel(product) ? ' · ' + etaLabel(product) : ''}</div>
@@ -921,7 +914,10 @@ Promise.all([
     try { localStorage.setItem('64cast_inhand_cache', JSON.stringify(rows)); } catch(e) {}
   })
   .catch(() => {
-    if (!allProducts.length) applyProducts(EMBEDDED_DEMO_PRODUCTS.slice());
+    if (!allProducts.length) {
+      const grid = document.getElementById('stockGrid');
+      if (grid && !grid.querySelector('.product-card')) grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 0;color:#6b6b6b;font-size:.85rem;">Could not load stock right now. Please refresh.</div>';
+    }
     if (QS_BRAND) {
       const match = allProducts.find(p => (p.BRAND||'').trim().toLowerCase() === QS_BRAND.trim().toLowerCase());
       activeBrand = match ? match.BRAND : QS_BRAND;
@@ -983,7 +979,7 @@ renderCart();
 #stockGrid .product-card > div:first-child img{mix-blend-mode:multiply;}
 #stockGrid .product-card > div:first-child > div:not(.by-bar){background:#fff!important;color:#0a0a0a!important;border-radius:0!important;font-size:.5rem!important;letter-spacing:1.6px!important;padding:4px 8px!important;top:10px!important;left:10px!important;font-weight:500!important;}
 #stockGrid .product-card > div:nth-child(2){padding:12px 2px 6px!important;}
-#stockGrid .product-card > div:nth-child(2) > div:first-child{font-size:.58rem!important;letter-spacing:1.4px!important;text-transform:uppercase;color:#8a8a8a!important;}
+#stockGrid .product-card > div:nth-child(2) > div:first-child{font-size:.58rem!important;letter-spacing:1.4px!important;text-transform:uppercase;color:#6b6b6b!important;}
 #stockGrid .cardTitle{text-transform:uppercase;font-size:.8rem!important;letter-spacing:.6px;font-weight:500!important;margin:4px 0 6px!important;}
 #stockGrid .product-card > div:nth-child(2) > div:last-child > div:first-child{font-size:.78rem!important;font-weight:400!important;}
 #stockGrid .addbtn{border:none!important;background:transparent!important;box-shadow:none!important;}
@@ -1018,9 +1014,10 @@ renderCart();
     'new arrivals': EV + '914395134_18054143783820115_1540251949202830936_n.jpg',
     'inhand items': EV + '914439898_18054143555820115_6310597584353879643_n.jpg'
   };
-  var hero = document.createElement('div'); hero.id = 'byHero';
+  var hero = document.getElementById('byHero') || document.createElement('div'); // may already be in the page HTML
+  hero.id = 'byHero';
   hero.innerHTML = '<div><h1><span id="byTitle"></span><sup id="byCount"></sup></h1><p id="byIntro"></p></div>' +
-    '<a class="ph" href="/events" aria-label="See our events"><span>Events →</span></a>';
+    '<a class="ph" href="/events/" aria-label="See our events"><span>Events →</span></a>';
   anchor.parentNode.insertBefore(hero, anchor);
   function sync(){
     var h = document.getElementById('pageHeading'), r = document.getElementById('resultCount');
