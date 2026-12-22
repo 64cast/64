@@ -541,6 +541,7 @@ function detailEta(card){
   return card.status === 'preorder' ? ((card.raw && card.raw.ETA) || 'TBD') : '< 15 Days';
 }
 function detailStatus(card){
+  if (card.status === 'currentstock' && detailEta(card) !== 'Ready to Collect') return 'Ready Stock';
   const label = card.status === 'sold' ? 'Sold' : card.status === 'preorder' ? 'Pre-Order' : 'Instock';
   const eta = detailEta(card);
   return eta === 'Ready to Collect' ? eta : label + (eta ? ' · ' + eta : '');
