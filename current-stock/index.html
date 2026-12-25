@@ -327,6 +327,9 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 
 <script>
 const API_URL = 'https://64cast-products-api.trailsec5.workers.dev';
+// Security: strip characters that could inject HTML/JS from product data and URL params
+function __clean(v){return typeof v==='string'?v.replace(/[<>"`]/g,'').replace(/'/g,'\u2019'):v;}
+function __cleanRows(a){return Array.isArray(a)?a.map(function(o){if(!o||typeof o!=='object')return o;var c={};for(var k in o)c[k]=__clean(o[k]);return c;}):a;}
 const IMAGE_BASE_URL = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/';
 const WA_NUMBER = '971552112588';
 const QS_STATUS = (function(){ const s = String(window.__STATUS_ROUTE__ || new URLSearchParams(window.location.search).get('status') || '').toLowerCase().replace(/[\s_-]+/g,''); return s === 'instock' ? 'currentstock' : s; })();
@@ -421,9 +424,9 @@ const fallbackImg = "/assets/no-image.png";
 
 let allProducts = [];
 const ROUTE_BRAND = (window.__BRAND_ROUTE__ || '').trim();
-const QS_BRAND = (new URLSearchParams(window.location.search).get('brand') || ROUTE_BRAND || '').trim();
+const QS_BRAND = __clean((new URLSearchParams(window.location.search).get('brand') || ROUTE_BRAND || '').trim());
 const BRAND_LOCKED = !!ROUTE_BRAND;
-const QS_SEARCH = (new URLSearchParams(window.location.search).get('q') || '').trim();
+const QS_SEARCH = __clean((new URLSearchParams(window.location.search).get('q') || '').trim());
 let activeBrand = QS_BRAND || 'All';
 if (BRAND_LOCKED) {
   const brandFilterSection = document.getElementById('brandFilterSection');
@@ -911,11 +914,11 @@ function applyProducts(rows){
   renderBrandRail(); renderVehicleBrandRail(); renderStatusList(); renderGrid(); updateFiltersCount(); renderBrandHero();
 }
 try {
-  const cached = JSON.parse(localStorage.getItem('64cast_products_cache')||'null');
+  const cached = __cleanRows(JSON.parse(localStorage.getItem('64cast_products_cache')||'null'));
   if (cached && cached.length) applyProducts(cached);
 } catch(e) {}
 fetch(API_URL, { method: 'GET', cache: 'no-store' })
-  .then(r => r.json())
+  .then(r => r.json()).then(__cleanRows)
   .then(rows => {
     applyProducts(rows);
     try { localStorage.setItem('64cast_products_cache', JSON.stringify(rows)); } catch(e) {}
