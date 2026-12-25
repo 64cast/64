@@ -336,6 +336,9 @@ img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;user-select
 <script>
 const WA_NUMBER = '971552112588';
 const API_URL = 'https://64cast-products-api.trailsec5.workers.dev';
+// Security: strip characters that could inject HTML/JS from product data and URL params
+function __clean(v){return typeof v==='string'?v.replace(/[<>"`]/g,'').replace(/'/g,'\u2019'):v;}
+function __cleanRows(a){return Array.isArray(a)?a.map(function(o){if(!o||typeof o!=='object')return o;var c={};for(var k in o)c[k]=__clean(o[k]);return c;}):a;}
 const fallbackImg = "/assets/no-image.png";
 
 function statusOf(p){
@@ -433,7 +436,7 @@ function renderPreorder() {
   bindAdd(grid);
 }
 fetch(API_URL, { method: 'GET', cache: 'no-store' })
-  .then(r => r.json())
+  .then(r => r.json()).then(__cleanRows)
   .then(rows => {
     const products = (Array.isArray(rows) ? rows : []).map(toCard);
     allProductsFull = products;
