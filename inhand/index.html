@@ -319,6 +319,9 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;heigh
 
 <script>
 const API_URL = 'https://64cast-products-api.trailsec5.workers.dev';
+// Security: strip characters that could inject HTML/JS from product data and URL params
+function __clean(v){return typeof v==='string'?v.replace(/[<>"`]/g,'').replace(/'/g,'\u2019'):v;}
+function __cleanRows(a){return Array.isArray(a)?a.map(function(o){if(!o||typeof o!=='object')return o;var c={};for(var k in o)c[k]=__clean(o[k]);return c;}):a;}
 const IMAGE_BASE_URL = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/PI/';
 const WA_NUMBER = '971552112588';
 const IS_PREORDER = false;
@@ -381,9 +384,9 @@ let allProducts = [];
 let INHAND_MODELS = [];
 let LIST_STATUS = 'pending';
 const ROUTE_BRAND = (window.__BRAND_ROUTE__ || '').trim();
-const QS_BRAND = (new URLSearchParams(window.location.search).get('brand') || ROUTE_BRAND || '').trim();
+const QS_BRAND = __clean((new URLSearchParams(window.location.search).get('brand') || ROUTE_BRAND || '').trim());
 const BRAND_LOCKED = !!ROUTE_BRAND;
-const QS_SEARCH = (new URLSearchParams(window.location.search).get('q') || '').trim();
+const QS_SEARCH = __clean((new URLSearchParams(window.location.search).get('q') || '').trim());
 let activeBrand = QS_BRAND || 'All';
 if (BRAND_LOCKED) {
   const brandFilterSection = document.getElementById('brandFilterSection');
@@ -891,7 +894,7 @@ try {
   if (Array.isArray(cachedList)) INHAND_MODELS = cachedList;
 } catch(e) {}
 try {
-  const cached = JSON.parse(localStorage.getItem('64cast_inhand_cache')||'null');
+  const cached = __cleanRows(JSON.parse(localStorage.getItem('64cast_inhand_cache')||'null'));
   if (cached && cached.length) applyProducts(cached);
 } catch(e) {}
 Promise.all([
@@ -902,7 +905,7 @@ Promise.all([
       .then(r => r.ok ? r.text() : Promise.reject(new Error('http ' + r.status)))
       .then(txt => { try { return JSON.parse(txt) } catch(e) { LIST_STATUS = 'notjson'; return [] } })
       .catch(() => { LIST_STATUS = 'missing'; return [] })),
-  fetch(API_URL, { method: 'GET', cache: 'no-store' }).then(r => r.json())
+  fetch(API_URL, { method: 'GET', cache: 'no-store' }).then(r => r.json()).then(__cleanRows)
 ])
   .then(([list, rows]) => {
     INHAND_MODELS = (Array.isArray(list) ? list : (list && (list.models || list.list) || []))
