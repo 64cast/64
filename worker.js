@@ -24,26 +24,24 @@ const DEFAULT_ALLOWED_ORIGINS = 'https://64cast.com,https://www.64cast.com';
 const DEFAULT_TOKEN_TTL_HOURS = 8;
 const DEFAULT_KV_KEY = 'products';
 const DEFAULT_PENDING_KV_KEY = 'pending_orders';
-const DEFAULT_COMMUNITY_KV_KEY = 'community_signups';
-const MAX_LOGIN_ATTEMPTS = 5;
-const LOGIN_WINDOW_MS = 15 * 60 * 1000;
-const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
 const PROTECTED_ACTIONS = new Set([
   'update',
   'delete',
   'import',
   'bulk-update',
-  'replace',
   'save-order',
   'reorder',
   'list-pending-orders',
   'confirm-pending-order',
   'reject-pending-order',
-  'list-community-signups',
-  'delete-community-signup',
-  'upload-image'
+  'confirm-order',
+  'reject-order',
+  'delete-pending-order',
+  'pending-orders',
+  'get-pending-orders',
+  'list-orders'
 ]);
-const ALLOWED_STATUSES = new Set(['currentstock', 'readytocollect', 'instock', 'preorder', 'sold']);
+const ALLOWED_STATUSES = new Set(['readytocollect', 'instock', 'preorder', 'sold']);
 const ALLOWED_POSITIONS = new Set(['center', 'top', 'bottom', 'left', 'right', 'top left', 'top right', 'bottom left', 'bottom right']);
 
 class HttpError extends Error {
@@ -74,7 +72,7 @@ export default {
       const action = String(body.action || '').trim();
 
       if (action === 'admin-login') {
-        return handleAdminLogin(body, request, env);
+        return await handleAdminLogin(body, request, env);
       }
 
       if (action === 'admin-verify') {
@@ -86,6 +84,25 @@ export default {
         await requireAdmin(request, env);
       }
 
+      if (action === 'upload-image') {
+        await requireAdmin(request, env);
+        if (!env.IMAGES) throw new HttpError(500, 'R2 binding IMAGES is not configured');
+        const model = sanitizeModelNo(body.model || body.modelNo || '');
+        const slot = parseInt(body.slot, 10);
+        if (!(slot >= 1 && slot <= 4)) throw new HttpError(400, 'Invalid image slot');
+        const ct = String(body.contentType || '').toLowerCase();
+        const ext = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[ct];
+        if (!ext) throw new HttpError(400, 'Only JPEG, PNG or WEBP images are allowed');
+        const raw = atob(String(body.dataBase64 || ''));
+        const bytes = new Uint8Array(raw.length);
+        for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        if (!bytes.length || bytes.length > 6 * 1024 * 1024) throw new HttpError(400, 'Image is empty or larger than 6MB');
+        const key = 'PI/' + model + '-0' + slot + '.' + ext;
+        await env.IMAGES.put(key, bytes, { httpMetadata: { contentType: ext === 'jpg' ? 'image/jpeg' : ct } });
+        const base = String(env.R2_PUBLIC_BASE || 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev');
+        return json({ ok: true, url: base + '/' + encodeURI(key) + '?v=' + Date.now(), key }, 200, request, env);
+      }
+    if (action === 'upload-image-url') { await requireAdmin(request, env); if (!env.IMAGES) throw new HttpError(500, 'R2 binding IMAGES is not configured'); const model = sanitizeModelNo(body.model || body.modelNo || ''); if (!model) throw new HttpError(400, 'Model No. is required'); const slot = parseInt(body.slot, 10); if (!(slot >= 1 && slot <= 4)) throw new HttpError(400, 'Invalid image slot'); let srcUrl; try { srcUrl = new URL(String(body.url || '')); } catch (e) { throw new HttpError(400, 'Invalid image URL'); } if (srcUrl.protocol !== 'https:') throw new HttpError(400, 'Only https image URLs are allowed'); const r = await fetch(srcUrl.toString(), { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': srcUrl.origin + '/' } }); if (!r.ok) throw new HttpError(502, 'Image download failed (' + r.status + ')'); const ct = String(r.headers.get('content-type') || '').split(';')[0].trim().toLowerCase(); const ext = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[ct]; if (!ext) throw new HttpError(400, 'Unsupported image type: ' + ct); const bytes = new Uint8Array(await r.arrayBuffer()); if (!bytes.length || bytes.length > 6 * 1024 * 1024) throw new HttpError(400, 'Image is empty or larger than 6MB'); const key = 'PI/' + model + '-0' + slot + '.' + ext; await env.IMAGES.put(key, bytes, { httpMetadata: { contentType: ext === 'jpg' ? 'image/jpeg' : ct } }); const base = String(env.R2_PUBLIC_BASE || 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev'); return json({ ok: true, url: base + '/' + encodeURI(key) + '?v=' + Date.now(), key }, 200, request, env); }
       if (action === 'update') {
         const product = sanitizeProductRow(body.product || body.row || {});
         await upsertProduct(env, product);
@@ -103,15 +120,6 @@ export default {
         if (!incoming.length) throw new HttpError(400, 'No products supplied for import');
         const products = incoming.map(sanitizeProductRow);
         await upsertProducts(env, products);
-        return json({ ok: true, count: products.length }, 200, request, env);
-      }
-
-      if (action === 'replace') {
-        // Full replace: incoming list becomes the entire catalog. Unlike import/bulk-update
-        // (which only adds/updates), this also removes any product not present in the payload.
-        const incoming = Array.isArray(body.products) ? body.products : Array.isArray(body.rows) ? body.rows : [];
-        const products = incoming.map(sanitizeProductRow);
-        await replaceProducts(env, products);
         return json({ ok: true, count: products.length }, 200, request, env);
       }
 
@@ -138,26 +146,6 @@ export default {
       if (['reject-pending-order', 'reject-order', 'delete-pending-order'].includes(action)) {
         const result = await rejectPendingOrder(env, body.orderId || body.id);
         return json({ ok: true, ...result }, 200, request, env);
-      }
-
-      if (['join-community', 'community-signup', 'community-join'].includes(action)) {
-        const signup = await createCommunitySignup(env, body);
-        return json({ ok: true, signup }, 200, request, env);
-      }
-
-      if (action === 'list-community-signups') {
-        const signups = await readCommunitySignups(env);
-        return json({ ok: true, signups }, 200, request, env);
-      }
-
-      if (action === 'delete-community-signup') {
-        await deleteCommunitySignup(env, body.id);
-        return json({ ok: true }, 200, request, env);
-      }
-
-      if (action === 'upload-image') {
-        const result = await uploadProductImage(env, body);
-        return json({ ok: true, url: result.url, key: result.key }, 200, request, env);
       }
 
       return json({ ok: false, error: 'Unknown action' }, 400, request, env);
@@ -338,91 +326,6 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function getClientIp(request) {
-  return request.headers.get('CF-Connecting-IP') || request.headers.get('cf-connecting-ip') || (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
-}
-
-async function ensureLoginAttemptsD1Schema(env) {
-  if (!hasD1(env)) return;
-  await env.DB.prepare(`
-    CREATE TABLE IF NOT EXISTS login_attempts (
-      ip TEXT PRIMARY KEY,
-      count INTEGER DEFAULT 0,
-      window_start TEXT,
-      locked_until TEXT
-    )
-  `).run();
-}
-
-async function getLoginAttempts(env, ip) {
-  if (hasD1(env)) {
-    await ensureLoginAttemptsD1Schema(env);
-    const row = await env.DB.prepare('SELECT count, window_start, locked_until FROM login_attempts WHERE ip = ?').bind(ip).first();
-    return row ? { count: row.count, windowStart: Number(row.window_start), lockedUntil: row.locked_until ? Number(row.locked_until) : null } : null;
-  }
-  if (hasKV(env)) {
-    const raw = await env.PRODUCTS_KV.get('login_attempts:' + ip);
-    return raw ? JSON.parse(raw) : null;
-  }
-  return null;
-}
-
-async function setLoginAttempts(env, ip, data) {
-  if (hasD1(env)) {
-    await ensureLoginAttemptsD1Schema(env);
-    await env.DB.prepare(
-      `INSERT INTO login_attempts (ip, count, window_start, locked_until) VALUES (?, ?, ?, ?)
-       ON CONFLICT(ip) DO UPDATE SET count = excluded.count, window_start = excluded.window_start, locked_until = excluded.locked_until`
-    ).bind(ip, data.count, String(data.windowStart), data.lockedUntil ? String(data.lockedUntil) : null).run();
-    return;
-  }
-  if (hasKV(env)) {
-    await env.PRODUCTS_KV.put('login_attempts:' + ip, JSON.stringify(data), { expirationTtl: 3600 });
-    return;
-  }
-  // No storage binding configured - rate limiting is a no-op (login still works,
-  // just without lockout tracking). Matches the rest of the Worker's graceful
-  // degradation when neither DB nor PRODUCTS_KV is bound.
-}
-
-async function clearLoginAttempts(env, ip) {
-  if (hasD1(env)) {
-    await ensureLoginAttemptsD1Schema(env);
-    await env.DB.prepare('DELETE FROM login_attempts WHERE ip = ?').bind(ip).run();
-    return;
-  }
-  if (hasKV(env)) {
-    await env.PRODUCTS_KV.delete('login_attempts:' + ip);
-    return;
-  }
-}
-
-async function checkLoginRateLimit(env, ip) {
-  const data = await getLoginAttempts(env, ip);
-  if (!data) return;
-  const now = Date.now();
-  if (data.lockedUntil && Number(data.lockedUntil) > now) {
-    const waitMin = Math.max(1, Math.ceil((Number(data.lockedUntil) - now) / 60000));
-    throw new HttpError(429, `Too many failed login attempts. Try again in ${waitMin} minute${waitMin === 1 ? '' : 's'}.`);
-  }
-}
-
-async function recordFailedLogin(env, ip) {
-  const now = Date.now();
-  const existing = await getLoginAttempts(env, ip);
-  const data = existing || { count: 0, windowStart: now, lockedUntil: null };
-  if (now - Number(data.windowStart) > LOGIN_WINDOW_MS) {
-    data.count = 0;
-    data.windowStart = now;
-    data.lockedUntil = null;
-  }
-  data.count = Number(data.count) + 1;
-  if (data.count >= MAX_LOGIN_ATTEMPTS) {
-    data.lockedUntil = now + LOGIN_LOCKOUT_MS;
-  }
-  await setLoginAttempts(env, ip, data);
-}
-
 function hasD1(env) {
   return !!(env && env.DB && typeof env.DB.prepare === 'function');
 }
@@ -564,15 +467,15 @@ async function saveOrder(env, body) {
 async function replaceProducts(env, rows) {
   if (hasD1(env)) {
     await ensureD1Schema(env);
-    // True replace: clear the table first so products absent from `rows` are actually removed,
-    // not just left behind (upsert-only would never delete stale rows).
-    const statements = [env.DB.prepare('DELETE FROM products')];
-    for (const product of rows) {
-      statements.push(env.DB.prepare(
-        `INSERT INTO products (model_no, row_json, sort_order, updated_at) VALUES (?, ?, ?, CURRENT_TIMESTAMP)`
-      ).bind(product['MODEL NO.'], JSON.stringify(product), Number(product.SORTORDER || 0)));
-    }
-    await env.DB.batch(statements);
+    const statements = rows.map((product) => env.DB.prepare(
+      `INSERT INTO products (model_no, row_json, sort_order, updated_at)
+       VALUES (?, ?, ?, CURRENT_TIMESTAMP)
+       ON CONFLICT(model_no) DO UPDATE SET
+         row_json = excluded.row_json,
+         sort_order = excluded.sort_order,
+         updated_at = CURRENT_TIMESTAMP`
+    ).bind(product['MODEL NO.'], JSON.stringify(product), Number(product.SORTORDER || 0)));
+    if (statements.length) await env.DB.batch(statements);
     return;
   }
 
@@ -609,8 +512,8 @@ function sanitizeProductRow(input) {
   const price = safeNumber(input.PRICE ?? input.price, 0);
   const origPrice = safeNumber(input.ORIGPRICE ?? input.origPrice ?? price, price);
   const qty = Math.max(0, Math.floor(safeNumber(input.QTY ?? input.qty, 0)));
-  const statusRaw = cleanText(input.STATUS ?? input.tag ?? 'currentstock', 40).toLowerCase().replace(/\s+/g, '');
-  const status = ALLOWED_STATUSES.has(statusRaw) ? statusRaw : qty === 0 ? 'sold' : 'currentstock';
+  const statusRaw = cleanText(input.STATUS ?? input.tag ?? 'instock', 40).toLowerCase().replace(/\s+/g, '');
+  const status = ALLOWED_STATUSES.has(statusRaw) ? statusRaw : qty === 0 ? 'sold' : 'instock';
 
   return {
     'REF IMG': cleanImageUrl(input['REF IMG'] ?? input.refImg ?? ''),
@@ -631,12 +534,7 @@ function sanitizeProductRow(input) {
     IMG1POS: cleanPosition(input.IMG1POS ?? input.img1Pos ?? 'center'),
     IMG2POS: cleanPosition(input.IMG2POS ?? input.img2Pos ?? 'center'),
     IMG1ZOOM: cleanZoom(input.IMG1ZOOM ?? input.img1Zoom ?? 100),
-    IMG2ZOOM: cleanZoom(input.IMG2ZOOM ?? input.img2Zoom ?? 100),
-    IMAGE_SCALE: Math.max(70, Math.min(130, safeNumber(input.IMAGE_SCALE ?? input.IMGSCALE ?? input.imageScale, 100))),
-    ETA: cleanText(input.ETA ?? input.eta ?? '', 40),
-    NEW: cleanText(input.NEW ?? input.newArrival ?? '', 10).toLowerCase() === 'yes' ? 'yes' : '',
-    FEATURED: cleanText(input.FEATURED ?? input.featured ?? '', 10).toLowerCase() === 'yes' ? 'yes' : '',
-    DESCRIPTION: cleanText(input.DESCRIPTION ?? input.description ?? '', 4000)
+    IMG2ZOOM: cleanZoom(input.IMG2ZOOM ?? input.img2Zoom ?? 100)
   };
 }
 
@@ -702,6 +600,7 @@ async function createPendingOrder(env, body) {
         : [];
 
   if (!incoming.length) throw new HttpError(400, 'No cart items supplied');
+  if (incoming.length > 100) throw new HttpError(400, 'Too many items in one order');
 
   const cleanItems = [];
   const skippedItems = [];
@@ -756,10 +655,7 @@ async function createPendingOrder(env, body) {
     await env.DB.prepare(
       `INSERT INTO pending_orders (id, order_json, status, created_at, updated_at)
        VALUES (?, ?, ?, ?, ?)
-       ON CONFLICT(id) DO UPDATE SET
-         order_json = excluded.order_json,
-         status = excluded.status,
-         updated_at = excluded.updated_at`
+       ON CONFLICT(id) DO NOTHING`
     ).bind(order.id, JSON.stringify(order), order.status, order.createdAt, new Date().toISOString()).run();
     return order;
   }
@@ -919,119 +815,53 @@ async function rejectPendingOrder(env, orderId) {
   return { orderId: order.id, remaining };
 }
 
-function communityKey(env) {
-  return env.COMMUNITY_KV_KEY || DEFAULT_COMMUNITY_KV_KEY;
+// ---- Admin login lockout (added in security audit, Dec 2026) ----
+// 5 wrong passwords from one IP within 15 minutes locks that IP out for 15 minutes.
+const MAX_LOGIN_ATTEMPTS = 5;
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
+
+function getClientIp(request) {
+  return request.headers.get('CF-Connecting-IP') || 'unknown';
 }
 
-async function ensureCommunityD1Schema(env) {
+async function ensureLoginAttemptsD1Schema(env) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, count INTEGER DEFAULT 0, window_start TEXT, locked_until TEXT)').run();
+}
+
+async function getLoginAttempts(env, ip) {
+  if (!hasD1(env)) return null;
+  await ensureLoginAttemptsD1Schema(env);
+  const row = await env.DB.prepare('SELECT count, window_start, locked_until FROM login_attempts WHERE ip = ?').bind(ip).first();
+  return row ? { count: Number(row.count), windowStart: Number(row.window_start), lockedUntil: row.locked_until ? Number(row.locked_until) : null } : null;
+}
+
+async function setLoginAttempts(env, ip, data) {
   if (!hasD1(env)) return;
-  await env.DB.prepare(`
-    CREATE TABLE IF NOT EXISTS community_signups (
-      id TEXT PRIMARY KEY,
-      phone TEXT NOT NULL,
-      created_at TEXT DEFAULT CURRENT_TIMESTAMP
-    )
-  `).run();
+  await ensureLoginAttemptsD1Schema(env);
+  await env.DB.prepare('INSERT INTO login_attempts (ip, count, window_start, locked_until) VALUES (?, ?, ?, ?) ON CONFLICT(ip) DO UPDATE SET count = excluded.count, window_start = excluded.window_start, locked_until = excluded.locked_until')
+    .bind(ip, data.count, String(data.windowStart), data.lockedUntil ? String(data.lockedUntil) : null).run();
 }
 
-async function createCommunitySignup(env, body) {
-  const phone = cleanText(body.phone || body.number || body.whatsapp || '', 40);
-  if (!phone) throw new HttpError(400, 'A WhatsApp number is required');
-  if (!/^[+\d][\d\s-]{5,25}$/.test(phone)) throw new HttpError(400, 'Enter a valid WhatsApp number');
-
-  const signup = {
-    id: 'SIGNUP-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
-    phone,
-    createdAt: new Date().toISOString()
-  };
-
-  if (hasD1(env)) {
-    await ensureCommunityD1Schema(env);
-    await env.DB.prepare(
-      `INSERT INTO community_signups (id, phone, created_at) VALUES (?, ?, ?)`
-    ).bind(signup.id, signup.phone, signup.createdAt).run();
-    return signup;
-  }
-
-  if (hasKV(env)) {
-    const raw = await env.PRODUCTS_KV.get(communityKey(env));
-    const signups = raw ? JSON.parse(raw) : [];
-    signups.unshift(signup);
-    await env.PRODUCTS_KV.put(communityKey(env), JSON.stringify(signups));
-    return signup;
-  }
-
-  throw new HttpError(500, 'No storage binding configured.');
+async function clearLoginAttempts(env, ip) {
+  if (!hasD1(env)) return;
+  await ensureLoginAttemptsD1Schema(env);
+  await env.DB.prepare('DELETE FROM login_attempts WHERE ip = ?').bind(ip).run();
 }
 
-async function readCommunitySignups(env) {
-  if (hasD1(env)) {
-    await ensureCommunityD1Schema(env);
-    const out = await env.DB.prepare('SELECT id, phone, created_at FROM community_signups ORDER BY created_at DESC').all();
-    return (out && out.results ? out.results : []).map((r) => ({ id: r.id, phone: r.phone, createdAt: r.created_at }));
+async function checkLoginRateLimit(env, ip) {
+  const data = await getLoginAttempts(env, ip);
+  if (data && data.lockedUntil && data.lockedUntil > Date.now()) {
+    const waitMin = Math.max(1, Math.ceil((data.lockedUntil - Date.now()) / 60000));
+    throw new HttpError(429, 'Too many failed login attempts. Try again in ' + waitMin + ' minute' + (waitMin === 1 ? '' : 's') + '.');
   }
-
-  if (hasKV(env)) {
-    const raw = await env.PRODUCTS_KV.get(communityKey(env));
-    return raw ? JSON.parse(raw) : [];
-  }
-
-  throw new HttpError(500, 'No storage binding configured.');
 }
 
-async function deleteCommunitySignup(env, id) {
-  const cleanId = cleanText(id, 120);
-  if (!cleanId) throw new HttpError(400, 'Signup ID is required');
-
-  if (hasD1(env)) {
-    await ensureCommunityD1Schema(env);
-    await env.DB.prepare('DELETE FROM community_signups WHERE id = ?').bind(cleanId).run();
-    return;
-  }
-
-  if (hasKV(env)) {
-    const signups = await readCommunitySignups(env);
-    await env.PRODUCTS_KV.put(communityKey(env), JSON.stringify(signups.filter((s) => s.id !== cleanId)));
-    return;
-  }
-
-  throw new HttpError(500, 'No storage binding configured.');
-}
-
-const IMAGE_MIME_EXT = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
-const MAX_IMAGE_BYTES = 6 * 1024 * 1024; // 6MB raw
-const R2_PUBLIC_BASE_DEFAULT = 'https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/';
-
-async function uploadProductImage(env, body) {
-  if (!env.IMAGES_BUCKET || typeof env.IMAGES_BUCKET.put !== 'function') {
-    throw new HttpError(500, 'Image uploads are not configured yet. Add an R2 bucket binding named IMAGES_BUCKET to this Worker (pointing at the same bucket that serves pub-93350f16ecf844b7824fa0a683487d84.r2.dev), then redeploy.');
-  }
-
-  const modelNo = sanitizeModelNo(body.model);
-  const slot = Math.max(1, Math.min(4, Math.floor(safeNumber(body.slot, 1))));
-  const contentType = String(body.contentType || '').toLowerCase();
-  const ext = IMAGE_MIME_EXT[contentType];
-  if (!ext) throw new HttpError(400, 'Unsupported image type. Use JPEG, PNG or WEBP.');
-
-  const base64 = String(body.dataBase64 || '');
-  if (!base64) throw new HttpError(400, 'No image data supplied');
-
-  let bytes;
-  try {
-    const binary = atob(base64);
-    bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  } catch (e) {
-    throw new HttpError(400, 'Invalid image data');
-  }
-
-  if (bytes.length > MAX_IMAGE_BYTES) throw new HttpError(400, 'Image is too large. Max 6MB.');
-
-  const modelKey = modelNo.replace(/\//g, '-').replace(/[^a-zA-Z0-9_-]/g, '_');
-  const key = `PI/${modelKey}-0${slot}.${ext}`;
-
-  await env.IMAGES_BUCKET.put(key, bytes, { httpMetadata: { contentType } });
-
-  const base = env.R2_PUBLIC_BASE || R2_PUBLIC_BASE_DEFAULT;
-  return { url: base.replace(/\/+$/, '/') + key, key };
+async function recordFailedLogin(env, ip) {
+  const now = Date.now();
+  const data = (await getLoginAttempts(env, ip)) || { count: 0, windowStart: now, lockedUntil: null };
+  if (now - data.windowStart > LOGIN_WINDOW_MS) { data.count = 0; data.windowStart = now; data.lockedUntil = null; }
+  data.count += 1;
+  if (data.count >= MAX_LOGIN_ATTEMPTS) data.lockedUntil = now + LOGIN_LOCKOUT_MS;
+  await setLoginAttempts(env, ip, data);
 }
