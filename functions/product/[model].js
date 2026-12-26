@@ -52,12 +52,19 @@ export async function onRequest(context) {
       image: [meta.image],
       brand: productBrand(product) ? { "@type": "Brand", name: productBrand(product) } : undefined,
       url: meta.url,
+      description: meta.description,
       offers: {
         "@type": "Offer",
         price: String(Number(product.PRICE || 0)),
         priceCurrency: "AED",
         availability,
-        url: meta.url
+        itemCondition: "https://schema.org/NewCondition",
+        url: meta.url,
+        seller: { "@type": "Organization", name: "64CAST" },
+        shippingDetails: [
+          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "20", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["DU"] } },
+          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "30", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["AZ", "SH"] } }
+        ]
       }
     };
     html = html.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u" + "003c")}</script>\n</head>`);
@@ -124,13 +131,14 @@ function buildMeta(p, origin, model) {
   const brand = productBrand(p);
   const name = productName(p);
   const price = productPrice(p);
-  const title = [brand, name].filter(Boolean).join(" — ") || `64CAST — ${model}`;
+  const title = ([brand, name].filter(Boolean).join(" ") || model) + " 1:64" + (price ? ` — ${price}, UAE` : " — UAE");
   const descParts = [];
   descParts.push([brand, name].filter(Boolean).join(" ") || model);
   if (model) descParts.push(model);
   if (price) descParts.push(price);
   const st = String(p.STATUS || "").toLowerCase();
   descParts.push(st === "preorder" ? "Pre-order on WhatsApp at 64CAST, UAE" : st === "sold" ? "Sold out — see more 1:64 diecast at 64CAST, UAE" : "In stock — order on WhatsApp at 64CAST, UAE");
+  if (st !== "sold") descParts.push("Delivery to Dubai, Abu Dhabi and Sharjah");
   return {
     title,
     description: descParts.join(" · "),
