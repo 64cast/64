@@ -1,0 +1,38 @@
+/* 64CAST polish layer — loaded last on every storefront page.
+   Keeps the house style (Jost, neutral greys, brand orange #ea6a1f, flat, no blur). */
+
+/* Never scroll sideways (clip, unlike hidden, keeps position:sticky working) */
+html, body { overflow-x: clip; }
+
+/* Flat design system, and keeps scrolling smooth on phones: no frosted-glass blur */
+*, *::before, *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#cartPanel { background: #fff !important; } /* was see-through glass; solid now that blur is gone */
+
+/* Focus ring is never removed: visible keyboard focus in the brand orange */
+:focus-visible { outline: 2px solid #ea6a1f !important; outline-offset: 2px !important; }
+
+/* Button text never wraps. FAQ question rows and two-line link cards are not buttons, so they may wrap */
+button, [role="button"], .glossW, .glossO, .chip, .addbtn { white-space: nowrap; }
+.faq-q, .link.row { white-space: normal; }
+
+/* Slashed zeros in code and model numbers (applies wherever the font supports it) */
+code, kbd, samp, pre, .mono, .model-no { font-variant-numeric: slashed-zero; font-feature-settings: "zero" 1; }
+
+/* Highlights stick out past the text, and wrap cleanly across lines */
+mark, .hl {
+  background: #fbe6d9; color: inherit;
+  padding: .06em .3em; margin: 0 -.3em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+::selection { background: #f9d3bc; color: #0a0a0a; }
+
+/* Quote marks hang outside the text edge */
+blockquote, .quote { hanging-punctuation: first; }
+@supports not (hanging-punctuation: first) {
+  blockquote > p:first-child, .quote { text-indent: -.42em; }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
