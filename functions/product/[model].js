@@ -64,7 +64,8 @@ export async function onRequest(context) {
         shippingDetails: [
           { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "20", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["DU"] } },
           { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "30", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["AZ", "SH"] } }
-        ]
+        ],
+        hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "AE", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }
       }
     };
     html = html.replace("</head>", () => `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u" + "003c")}</script>\n</head>`);
