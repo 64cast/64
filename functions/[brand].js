@@ -65,16 +65,16 @@ export async function renderBrandPage(context, brand, status) {
   const who = brand ? brand.name + " " : "";
   let title, description, path;
   if (status === "instock") {
-    title = `${who}Instock — 64CAST`;
-    description = `${who}1:64 diecast in stock now at 64CAST, UAE — order on WhatsApp, no upfront payment.`;
+    title = `${who}1:64 Diecast In Stock in UAE — 64CAST`;
+    description = `${who}1:64 diecast in stock now at 64CAST, UAE. Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30). Order on WhatsApp, no upfront payment.`;
     path = brand ? `/${brandSlug}/instock` : "/instock";
   } else if (status === "preorder") {
-    title = `${who}Pre-Orders — 64CAST`;
-    description = `Pre-order upcoming ${who}1:64 diecast at 64CAST, UAE — reserve on WhatsApp, no upfront payment.`;
+    title = `${who}1:64 Diecast Pre-Orders in UAE — 64CAST`;
+    description = `Pre-order upcoming ${who}1:64 diecast at 64CAST, UAE. Reserve on WhatsApp, no upfront payment. Delivery to Dubai, Abu Dhabi and Sharjah.`;
     path = brand ? `/${brandSlug}/preorder` : "/preorder";
   } else {
-    title = `${brand.name} — 64CAST`;
-    description = `Shop ${brand.name} 1:64 diecast — instock and pre-orders, checkout on WhatsApp.`;
+    title = `${brand.name} 1:64 Diecast in UAE — Prices in AED | 64CAST`;
+    description = `Shop ${brand.name} 1:64 diecast in the UAE: in stock and pre-order at 64CAST. Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30). Order on WhatsApp.`;
     path = `/${brandSlug}`;
   }
   const canonical = `https://64cast.com${path}`;
@@ -107,6 +107,29 @@ const INTRO = {
   preorder: ["Pre-Order", "Lock in upcoming releases before they land. Reserve on WhatsApp with no upfront payment — we confirm stock and ETA before you pay."]
 };
 
+// A short, factual line about each brand for its page (kept to what the brand is known for).
+const BRAND_ABOUT = {
+  hotwheels: "Hot Wheels is Mattel's die-cast line: mainlines, premium releases, multi-packs and Team Transport sets.",
+  minigt: "Mini GT, by TSM, makes licensed 1:64 models with rubber tyres and fine detail at an everyday price.",
+  tarmacworks: "Tarmac Works, from Hong Kong, makes premium 1:64 racing, tuner and supercar models.",
+  inno64: "Inno64 makes 1:64 models focused on Japanese cars, racing liveries and tuner builds.",
+  poprace: "POP RACE, from Hong Kong, makes 1:64 tuner, street and racing models.",
+  bbrmodels: "BBR Models, from Italy, makes high-end supercar models, including a 1:64 range.",
+  kaidohouse: "Kaido House, the custom-car line by designer Jun Imai, is made in 1:64 with Mini GT.",
+  tiny: "Tiny, from Hong Kong, makes 1:64 models of local vehicles such as taxis, buses and service trucks.",
+  americandiorama: "American Diorama makes 1:64 figures and dioramas to display alongside your cars.",
+  sparkmodel: "Spark Model makes resin models, including 1:64 racing and road cars.",
+  kyosho: "Kyosho, from Japan, makes die-cast and radio-control models.",
+  lego: "LEGO car sets for collectors and builders."
+};
+function brandIntro(brand, live) {
+  const prices = live.map((p) => Number(p.PRICE || 0)).filter((n) => n > 0);
+  const from = prices.length ? Math.min(...prices) : 0;
+  const about = BRAND_ABOUT[brand.slug === "sparky" ? "sparkmodel" : brand.slug] || "";
+  const stock = live.length ? `${live.length} ${brand.name} ${live.length === 1 ? "piece" : "pieces"} in stock or on pre-order at 64CAST${from ? `, from AED ${from}` : ""}.` : `Ask us on WhatsApp about upcoming ${brand.name} pieces.`;
+  return [about, stock, "Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30), or collect free at our monthly B1 Mall meetup. Order on WhatsApp, no upfront payment."].filter(Boolean).join(" ");
+}
+
 // Puts the heading and the first page of products into the HTML; the page script then takes over.
 export async function renderListing(html, env, brand, status) {
   if (brand) html = html.replace(/<div id="brandHeroName"([^>]*)><\/div>/, (m, attrs) => `<h1 id="brandHeroName"${attrs.replace("margin-bottom:4px", "font-weight:inherit;margin:0 0 4px")}>${esc(brand.name)}</h1>`);
@@ -117,6 +140,7 @@ export async function renderListing(html, env, brand, status) {
     html = html.replace('id="brandHero" style="display:none;', 'id="brandHero" style="display:flex;')
       .replace('<img id="brandHeroLogo" alt=""', () => `<img id="brandHeroLogo" alt=""${brand.logo ? ` src="${esc(brand.logo)}"` : " hidden"}`);
     if (products) html = html.replace(/(<div id="brandHeroCount"[^>]*>)/, (m) => `${m}${live.length} ${live.length === 1 ? "Piece" : "Pieces"}`);
+    if (products) html = html.replace(/(<div id="brandHeroCount"[^>]*>[^<]*<\/div>)/, (m) => `${m}<p id="brandHeroIntro" style="font-size:.8rem;line-height:1.6;color:#555;margin:8px 0 0;max-width:640px;">${esc(brandIntro(brand, live))}</p>`);
   } else if (products) {
     html = listingHero(html, ...[INTRO[status || "all"]].flatMap(([t, i]) => [t, list.length, i]));
   }
