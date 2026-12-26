@@ -62,8 +62,8 @@ export async function onRequest(context) {
         url: meta.url,
         seller: { "@type": "Organization", name: "64CAST" },
         shippingDetails: [
-          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "20", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["DU"] } },
-          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "30", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["AZ", "SH"] } }
+          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "20", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["DU"] }, deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 4, unitCode: "DAY" } } },
+          { "@type": "OfferShippingDetails", shippingRate: { "@type": "MonetaryAmount", value: "30", currency: "AED" }, shippingDestination: { "@type": "DefinedRegion", addressCountry: "AE", addressRegion: ["AZ", "SH"] }, deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 4, unitCode: "DAY" } } }
         ],
         hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "AE", returnPolicyCategory: "https://schema.org/MerchantReturnNotPermitted" }
       }
