@@ -1,4 +1,5 @@
-import { loadProducts, cardHtml, fillGrid, listingHero, statusKey, sameBrand, byListing, breadcrumb, addToHead, esc } from "./_seo.js";
+import { loadProducts, notFound, cardHtml, fillGrid, fillPageLinks, listingHero, statusKey, sameBrand, brandLabel, byListing, breadcrumb, addToHead, pageOf, pageQuery, pageTitle, PAGE_SIZE, esc } from "./_seo.js";
+import { BRAND_COPY } from "./_brand-copy.js";
 
 export const BRANDS = [
   { slug: "hotwheels", name: "Hot Wheels", logo: "" },
@@ -51,6 +52,12 @@ export function findBrand(slugRaw) {
 export async function renderBrandPage(context, brand, status) {
   const { request, env } = context;
   const url = new URL(request.url);
+  const products = await loadProducts(env);
+  context.data.products = products;
+  const { live, list } = pick(products, brand, status);
+  // If the product list can't be reached, the page script does the paging as before.
+  const paging = products ? pageOf(url, list.length) : { page: 1, pages: 1 };
+  if (!paging) return notFound(context);
   const pageUrl = new URL("/current-stock/", url.origin);
   const pageRes = await env.ASSETS.fetch(new Request(pageUrl.toString(), request));
   let html = await pageRes.text();
@@ -62,7 +69,7 @@ export async function renderBrandPage(context, brand, status) {
   if (status) inject.push(`window.__STATUS_ROUTE__=${JSON.stringify(status)};`);
   html = html.replace("</head>", `<script>${inject.join("")}</script></head>`);
 
-  const who = brand ? brand.name + " " : "";
+  const who = brand ? brandLabel(brand.name) + " " : "";
   let title, description, path;
   if (status === "instock") {
     title = `${who}1:64 Diecast In Stock in UAE — 64CAST`;
@@ -73,11 +80,14 @@ export async function renderBrandPage(context, brand, status) {
     description = `Pre-order upcoming ${who}1:64 diecast at 64CAST, UAE. Reserve on WhatsApp, no upfront payment. Delivery to Dubai, Abu Dhabi and Sharjah.`;
     path = brand ? `/${brandSlug}/preorder` : "/preorder";
   } else {
-    title = `${brand.name} 1:64 Diecast in UAE — Prices in AED | 64CAST`;
-    description = `Shop ${brand.name} 1:64 diecast in the UAE: in stock and pre-order at 64CAST. Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30). Order on WhatsApp.`;
+    title = BRAND_TITLE[brand.slug] || `${who}1:64 Diecast in UAE — Prices in AED | 64CAST`;
+    description = `Shop ${who}1:64 diecast in the UAE: in stock and pre-order at 64CAST. Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30). Order on WhatsApp.`;
     path = `/${brandSlug}`;
   }
-  const canonical = `https://64cast.com${path}`;
+  title = pageTitle(title, paging.page);
+  // A status page with exactly the brand page's products names the brand page as the original.
+  const samePage = brand && status && list.length > 0 && list.length === live.length;
+  const canonical = `https://64cast.com${samePage ? `/${brandSlug}` : path}${pageQuery(paging.page)}`;
   html = upsertMeta(html, "og:title", title, "property");
   html = upsertMeta(html, "og:description", description, "property");
   if (brand && brand.logo) html = upsertMeta(html, "og:image", brand.logo, "property");
@@ -89,11 +99,16 @@ export async function renderBrandPage(context, brand, status) {
   html = html.replace(/<link rel="canonical"[^>]*>/i, `<link rel="canonical" href="${canonical}">`);
 
   if (brand) {
-    const crumbs = [["Home", "/"], [brand.name, `/${brandSlug}`]];
+    const crumbs = [["Home", "/"], [brandLabel(brand.name), `/${brandSlug}`]];
     if (status) crumbs.push([status === "preorder" ? "Pre-Orders" : "Instock", path]);
     html = addToHead(html, breadcrumb(crumbs));
   }
-  html = await renderListing(html, env, brand, status);
+  // Brands with nothing in stock or on pre-order stay out of search results until they have stock again.
+  if (brand && products && !live.length) html = addToHead(html, '<meta name="robots" content="noindex">');
+  html = renderListing(html, products, brand, status, paging, path);
+  if (brand && !status && paging.page === 1 && live.length && BRAND_COPY[brandSlug]) {
+    html = html.replace("</main>", () => `<section class="brand-copy" style="max-width:760px;margin:0 auto;padding:24px 24px 48px;font-size:.9rem;line-height:1.7;color:#333;">\n<style>.brand-copy :is(h2,h3){font-weight:500;color:#0a0a0a;line-height:1.3}.brand-copy h2{font-size:1.2rem}.brand-copy h3{font-size:1rem}.brand-copy a{text-decoration:underline;text-underline-offset:3px}</style>\n${BRAND_COPY[brandSlug]}\n</section>\n  </main>`);
+  }
 
   return new Response(html, {
     status: 200,
@@ -101,10 +116,15 @@ export async function renderBrandPage(context, brand, status) {
   });
 }
 
+const BRAND_TITLE = {
+  works: "Works 1:64 Diecast (Works Models) in UAE | 64CAST"
+};
+
+// Same headings and intros as the page script (HEAD and INTRO in current-stock/index.html).
 const INTRO = {
-  all: ["All Stock", "1:64 diecast instock and on pre-order — Mini GT, Tarmac Works, Inno64, POP RACE and more, hand-picked for UAE collectors. Order on WhatsApp, no upfront payment."],
-  instock: ["Instock", "1:64 diecast instock now — Mini GT, Tarmac Works, Inno64, POP RACE and more. Order on WhatsApp, no upfront payment."],
-  preorder: ["Pre-Order", "Lock in upcoming releases before they land. Reserve on WhatsApp with no upfront payment — we confirm stock and ETA before you pay."]
+  all: ["All 1:64 Diecast Cars in the UAE", "Every 1:64 model at 64CAST, in stock and on pre-order. Filter by brand, car make or price to find what your collection is missing."],
+  instock: ["1:64 Diecast In Stock in the UAE", "These 1:64 diecast cars are in stock now, from Mini GT, Kaido House, Tarmac Works, Pop Race, Inno64 and more. Order on WhatsApp with no upfront payment, and we deliver to Dubai, Abu Dhabi and Sharjah. You can also collect free at our monthly B1 Mall meetup."],
+  preorder: ["1:64 Diecast Pre-Orders in the UAE", "Reserve upcoming 1:64 models before they reach the UAE. Add the car to your cart and send the order on WhatsApp. We confirm the price and expected arrival before you pay anything, then message you when it lands."]
 };
 
 // A short, factual line about each brand for its page (kept to what the brand is known for).
@@ -113,7 +133,7 @@ const BRAND_ABOUT = {
   minigt: "Mini GT, by TSM, makes licensed 1:64 models with rubber tyres and fine detail at an everyday price.",
   tarmacworks: "Tarmac Works, from Hong Kong, makes premium 1:64 racing, tuner and supercar models.",
   inno64: "Inno64 makes 1:64 models focused on Japanese cars, racing liveries and tuner builds.",
-  poprace: "POP RACE, from Hong Kong, makes 1:64 tuner, street and racing models.",
+  poprace: "Pop Race, from Hong Kong, makes 1:64 tuner, street and racing models.",
   bbrmodels: "BBR Models, from Italy, makes high-end supercar models, including a 1:64 range.",
   kaidohouse: "Kaido House, the custom-car line by designer Jun Imai, is made in 1:64 with Mini GT.",
   tiny: "Tiny, from Hong Kong, makes 1:64 models of local vehicles such as taxis, buses and service trucks.",
@@ -122,20 +142,27 @@ const BRAND_ABOUT = {
   kyosho: "Kyosho, from Japan, makes die-cast and radio-control models.",
   lego: "LEGO car sets for collectors and builders."
 };
+// Accessories don't count towards the "from AED" price.
+const isAccessory = (p) => /box protector|display case/i.test(String(p["PRODUCT NAME"] || ""));
 function brandIntro(brand, live) {
-  const prices = live.map((p) => Number(p.PRICE || 0)).filter((n) => n > 0);
+  const name = brandLabel(brand.name);
+  const prices = live.filter((p) => !isAccessory(p)).map((p) => Number(p.PRICE || 0)).filter((n) => n > 0);
   const from = prices.length ? Math.min(...prices) : 0;
   const about = BRAND_ABOUT[brand.slug === "sparky" ? "sparkmodel" : brand.slug] || "";
-  const stock = live.length ? `${live.length} ${brand.name} ${live.length === 1 ? "piece" : "pieces"} in stock or on pre-order at 64CAST${from ? `, from AED ${from}` : ""}.` : `Ask us on WhatsApp about upcoming ${brand.name} pieces.`;
+  const stock = live.length ? `${live.length} ${name} ${live.length === 1 ? "piece" : "pieces"} in stock or on pre-order at 64CAST${from ? `, from AED ${from}` : ""}.` : `Ask us on WhatsApp about upcoming ${name} pieces.`;
   return [about, stock, "Delivery to Dubai (AED 20), Abu Dhabi and Sharjah (AED 30), or collect free at our monthly B1 Mall meetup. Order on WhatsApp, no upfront payment."].filter(Boolean).join(" ");
 }
 
-// Puts the heading and the first page of products into the HTML; the page script then takes over.
-export async function renderListing(html, env, brand, status) {
-  if (brand) html = html.replace(/<div id="brandHeroName"([^>]*)><\/div>/, (m, attrs) => `<h1 id="brandHeroName"${attrs.replace("margin-bottom:4px", "font-weight:inherit;margin:0 0 4px")}>${esc(brand.name)}</h1>`);
-  const products = await loadProducts(env);
+// The products of a page: all live ones of the brand, and those with the page's status in listing order.
+export function pick(products, brand, status) {
   const live = products ? products.filter((p) => statusKey(p) !== "sold" && (!brand || sameBrand(p, brand.name))) : [];
-  const list = live.filter((p) => !status || statusKey(p) === status).sort(byListing);
+  return { live, list: live.filter((p) => !status || statusKey(p) === status).sort(byListing) };
+}
+
+// Puts the heading and one page of products into the HTML; the page script then takes over.
+export function renderListing(html, products, brand, status, paging, path) {
+  if (brand) html = html.replace(/<div id="brandHeroName"([^>]*)><\/div>/, (m, attrs) => `<h1 id="brandHeroName"${attrs.replace("margin-bottom:4px", "font-weight:inherit;margin:0 0 4px")}>${esc(brandLabel(brand.name))} 1:64 Diecast in the UAE</h1>`);
+  const { live, list } = pick(products, brand, status);
   if (brand) {
     html = html.replace('id="brandHero" style="display:none;', 'id="brandHero" style="display:flex;')
       .replace('<img id="brandHeroLogo" alt=""', () => `<img id="brandHeroLogo" alt=""${brand.logo ? ` src="${esc(brand.logo)}"` : " hidden"}`);
@@ -144,7 +171,8 @@ export async function renderListing(html, env, brand, status) {
   } else if (products) {
     html = listingHero(html, ...[INTRO[status || "all"]].flatMap(([t, i]) => [t, list.length, i]));
   }
-  return fillGrid(html, "stockGrid", list.slice(0, 25).map((p) => cardHtml(p, { badge: statusKey(p) === "preorder" ? "Pre-Order" : "" })).join(""));
+  html = fillPageLinks(html, path, paging);
+  return fillGrid(html, "stockGrid", list.slice((paging.page - 1) * PAGE_SIZE, paging.page * PAGE_SIZE).map((p) => cardHtml(p, { badge: statusKey(p) === "preorder" ? "Pre-Order" : "" })).join(""));
 }
 
 function escapeHtml(s) {

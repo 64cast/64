@@ -12,7 +12,8 @@ export async function onRequestGet({ env }) {
     const own = live.filter((p) => sameBrand(p, b.name));
     if (!own.length) continue;
     urls.push([`/${b.slug}`]);
-    for (const s of ["instock", "preorder"]) if (own.some((p) => statusKey(p) === s)) urls.push([`/${b.slug}/${s}`]);
+    // A status page that repeats the whole brand page is left out (its canonical link points to the brand page)
+    for (const s of ["instock", "preorder"]) if (own.some((p) => statusKey(p) === s) && own.some((p) => statusKey(p) !== s)) urls.push([`/${b.slug}/${s}`]);
   }
   for (const p of live) {
     const img = imgOf(p, "IMG1");

@@ -1,9 +1,11 @@
 // Homepage: the static page with the three product rows already filled in.
 import { loadProducts, cardHtml, fillGrid, statusKey, byOrder, page } from "./_seo.js";
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
   const res = await env.ASSETS.fetch(request);
   const products = await loadProducts(env);
+  context.data.products = products;
   if (!products || !res.ok) return res;
   let html = await res.text();
   const live = products.filter((p) => statusKey(p) !== "sold").sort(byOrder);

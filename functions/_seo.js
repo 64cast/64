@@ -22,6 +22,16 @@ export async function loadProducts(env) {
   }
 }
 
+// Search titles and descriptions keyed by model number: { t: title, d: description }. Empty if the file can't be read.
+export async function loadProductSeo(env) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(SITE + "/assets/product-seo.json"));
+    return res.ok ? await res.json() : {};
+  } catch (e) {
+    return {};
+  }
+}
+
 export function esc(v) {
   return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
@@ -33,6 +43,8 @@ export const statusKey = (p) => {
   return s.startsWith("preorder") ? "preorder" : "instock";
 };
 export const sameBrand = (p, name) => String(p.BRAND || "").trim().toLowerCase() === name.trim().toLowerCase();
+// The name shown to visitors. Product data and scripts keep their own spelling.
+export const brandLabel = (name) => (/^pop\s*race$/i.test(String(name || "").trim()) ? "Pop Race" : String(name || "").trim());
 const order = (p) => Number(p.SORTORDER) || 999999;
 export const byOrder = (a, b) => order(a) - order(b);
 // Same order as the listing page script: pre-orders first, then admin sort order
@@ -62,6 +74,22 @@ export function fillGrid(html, id, cards) {
 export function listingHero(html, title, count, intro) {
   const hero = `<div id="byHero"><div><h1><span id="byTitle">${esc(title)}</span><sup id="byCount">(${count})</sup></h1><p id="byIntro">${esc(intro)}</p></div><a class="ph" href="/events/" aria-label="See our events"><span>Events →</span></a></div>`;
   return html.replace('<div id="activeFiltersRow"', () => hero + '<div id="activeFiltersRow"');
+}
+// Page numbers (?page=2). Returns null for a number past the last page.
+export const PAGE_SIZE = 25;
+export function pageOf(url, total) {
+  const page = Math.max(1, parseInt(url.searchParams.get("page"), 10) || 1);
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  return page > pages ? null : { page, pages };
+}
+export const pageQuery = (page) => (page > 1 ? `?page=${page}` : "");
+export const pageTitle = (title, page) => (page > 1 ? title.replace(/ (\||—) 64CAST$/, ` — Page ${page} | 64CAST`) : title);
+// Plain page links for visitors and search engines without scripts. The page script replaces them.
+export function fillPageLinks(html, path, { page, pages }) {
+  if (pages < 2) return html;
+  const links = Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
+    `<a href="${path}${pageQuery(n)}"${n === page ? ' aria-current="page"' : ""} style="height:36px;min-width:36px;padding:0 10px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;border:1px solid ${n === page ? "#0a0a0a" : "rgba(0,0,0,.12)"};background:${n === page ? "#0a0a0a" : "#fff"};color:${n === page ? "#fff" : "#0a0a0a"};">${n}</a>`).join(" ");
+  return html.replace(/<div id="loadMoreWrap" style="display:none;([^"]*)"><\/div>/, (m, css) => `<div id="loadMoreWrap" style="display:flex;${css}">${links}</div>`);
 }
 export function addToHead(html, tag) {
   return html.replace("</head>", () => tag + "\n</head>");
