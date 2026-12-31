@@ -53,6 +53,18 @@ export function imgOf(p, field = "REF IMG") {
   const raw = String(p[field] || p.IMG1 || "").trim();
   return !raw ? NO_IMG : /^(https?:|data:)/.test(raw) ? raw : IMG_BASE + raw;
 }
+// Leaves out photo addresses that lead to no photo. An address that can't be checked in time is left out too.
+export async function existingPhotos(urls) {
+  const ok = await Promise.all(urls.map(async (u) => {
+    try {
+      const res = await fetch(u, { method: "HEAD", cf: { cacheEverything: true, cacheTtlByStatus: { "200-299": 86400, "400-599": 300 } }, signal: AbortSignal.timeout(1500) });
+      return res.ok;
+    } catch (e) {
+      return false;
+    }
+  }));
+  return urls.filter((u, i) => ok[i]);
+}
 export const productPath = (p) => "/product/" + encodeURIComponent(modelOf(p));
 
 // Static copy of the product card. The page script replaces it with the interactive one.

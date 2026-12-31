@@ -1,4 +1,4 @@
-import { SITE, loadProducts, loadProductSeo, notFound, esc, statusKey, byOrder, modelOf, productPath, brandLabel, breadcrumb, addToHead } from "../_seo.js";
+import { SITE, loadProducts, loadProductSeo, existingPhotos, notFound, esc, statusKey, byOrder, modelOf, productPath, brandLabel, breadcrumb, addToHead } from "../_seo.js";
 import { findBrand } from "../[brand].js";
 
 const FALLBACK_IMAGE = "https://pub-93350f16ecf844b7824fa0a683487d84.r2.dev/64_LOGO_Falcon.png";
@@ -14,7 +14,8 @@ export async function onRequest(context) {
   context.data.products = products;
   if (products && !product) return notFound(context);
   // Search title and description: from the product itself if it has them, otherwise from the prepared list.
-  const seo = product ? (await loadProductSeo(env))[model] || {} : {};
+  const [seoAll, images] = product ? await Promise.all([loadProductSeo(env), productImages(product)]) : [{}, []];
+  const seo = seoAll[model] || {};
   const seoTitle = String((product && product.SEOTITLE) || seo.t || "").trim();
   const about = String((product && product.DESCRIPTION) || seo.d || "").trim();
 
@@ -54,7 +55,7 @@ export async function onRequest(context) {
       "@type": "Product",
       name: productName(product) || model,
       sku: model,
-      image: productImages(product),
+      image: images,
       brand: productBrand(product) ? { "@type": "Brand", name: brandLabel(productBrand(product)) } : undefined,
       url: meta.url,
       description: about || meta.description,
@@ -145,9 +146,10 @@ function productImage(p, origin) {
   return base + img.replace(/^\/+/, "");
 }
 // Every photo of the product, for the product data Google reads
-function productImages(p) {
+async function productImages(p) {
   const all = ["IMG1", "IMG2", "IMG3", "IMG4"].map((k) => String(p[k] || "").trim()).filter(Boolean).map((v) => productImage({ IMG1: v }));
-  return all.length ? [...new Set(all)] : [productImage(p)];
+  const [main, ...extra] = [...new Set(all)];
+  return main ? [main, ...(await existingPhotos(extra))] : [productImage(p)];
 }
 function buildMeta(p, origin, model) {
   const brand = brandLabel(productBrand(p));
